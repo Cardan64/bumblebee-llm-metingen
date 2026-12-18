@@ -1,0 +1,47 @@
+# Register: geteste instellingen en modellen (Bumblebee)
+
+Bijwerken na elke test: datum, uitslag, besluit. Eerst hier kijken voor je iets opnieuw test.
+Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteitsverschillen < 15 %-punt.
+
+| Datum | Wat | Uitslag | Besluit |
+|---|---|---|---|
+| 10-12 | Strata effort xhigh + eigen NL draft-vocab | 90/84/122/102 tok/s | LIVE |
+| 10-12 | DFlash2, Loop, KV k8v4 | niet sneller | afgewezen |
+| 11-12 | Strata `--mmap-experts` | ±20 GiB RAM vrij, 5–13 % trager | LIVE |
+| 15-12 | Strata EP2 over 3060+P100 | trager kort/code/2×, thinking op hol, kost hulp | afgewezen |
+| 15-12 | Heretic v3 IQ4_XS llama.cpp 50/50 (build vóór 12-12) | 57/54/70, zwaar 52/63 | hertest 17-12 (bugfixes) |
+| 16-12 | Strata `--prefill 16384` | inlezen 1604/1490 i.p.v. 1080/1300 | LIVE |
+| 16-12 | hulp eigen MTP-kop n1, `-ub 512` | +10 % tekst | LIVE |
+| 17-12 | Q4_K_M ggml-org over beide kaarten | 60/58/75/62, 18/21 | niet live (trager, kost hulp) |
+| 17-12 | QUASAR n1 vs Ora (hulp) | beide 51/63, gepaard GELIJK | Ora blijft |
+| 17-12 | Strata engine 0.1.83 (control 0.1.82) | 77/72/130/93 = gelijk | niet bijwerken |
+| 17-12 | nieuwe MTP-kop (1207) | 79/71/133/93 = gelijk | blijft (al live) |
+| 17-12 | cache `--prompt-cache 12 --prompt-cache-every 4096 --prompt-cache-spread --prompt-cache-tail` | inleestijd 105 s i.p.v. 238 s (Hermes-patroon) | LIVE 18-12 |
+| 17-12 | cache `--conversation-cache-slots 8` | 188 s | minder dan every4k |
+| 17-12 | Swift-gewoon (niet-Heretic) | 74/75/129/93 | niet sneller |
+| 17-12 | Ora + Multilingual-LoRA | NL-lek 32,1 i.p.v. 34,7 /1000; zwaar 54/63 gelijk | LIVE 17-12 |
+| 17-12 | Strata zwaar 3 runs | CPU 99–100 °C (CPU-expertpool) | zie spin0/cores |
+| 17-12 | Strata `--no-pool` | start niet (VRAM) | afgewezen |
+| 17-12 | `STRATA_POOL_SPIN_US=0` | 75/73/128/92, CPU 84–90, piek 98 | alleen samen met cores |
+| 17-12 | `STRATA_POOL_CORES=1,2,3` + spin0 | 71/74/129/90, zwaar 56/63, CPU max 83 °C | LIVE 18-12 |
+| 17-12 | Heretic v3 IQ4_XS 50/50 (nieuwe build) | 58/55/75/80, zwaar 50/63, 6 CJK | afgewezen |
+| 17-12 | hulp SM_60-fix (#25593) + LoRA | 44/42/54/44, prefill −8 %, 53/63 GELIJK, NL-lek 26,6, 0 CJK | LIVE 18-12 |
+| 17-12 | hulp SM_60 + 16 shinbunbun-patches | 44/43/55/44, 55/63 GELIJK | geen winst |
+| 17-12 | hulp v1.1.0 + 53 patches | met mmproj OOM; zonder 51/48/61/54, prefill −20 %, 55/63 | niet live (geen oog, trager inlezen) |
+| 17-12 | duo Q4_K_M op v1.1.0 | start niet (VRAM) | afgewezen |
+| 18-12 | DFlash2 (start nu echt; control 0.1.80 en 0.1.82/engine 0.1.83) | 64–66/63–66/107–118/76–80 vs MTP 75/70/129/78 | afgewezen (2e keer) |
+| 18-12 | basis hoofd live (every4k + 3 workers) | 75/70/129/78, prefill 1787/1648 | referentie; 2× lager dan 90 (every4k?) → A/B volgende ronde |
+| 18-12 | Pools op "Zeg ok" | alleen zonder systeemprompt + thinking uit, ook gewone Qwen4 | onschuldig (Hermes stuurt systeemprompt) |
+| 18-12 | hulp GSQ-RCO Q3_K_XXS (SM_60 + LoRA + oog) | 52/47/60/48 (+15 %), prefill +8 %, 14,6 GB, 53/63 GELIJK, NL-lek 36,6 | kandidaat (slechter NL) |
+
+## Feiten
+- Strata 3060: expert-cache in VRAM vangt 89–91 %; missers rekent de CPU-pool (±660 % CPU). `--no-pool` = missers op GPU via PCIe.
+- llama.cpp-builds vóór 12-12 hadden de hc-norm-device-bug en vóór 16-12 de MUL_MAT_ID-bug: oude duo-uitslagen kunnen te laag zijn.
+- Strata cache: `--prompt-cache-every` standaard 16384 → missers precies op 16384 hergebruik.
+
+## GitHub-kennis (17-12, Strata-issues, publiek)
+- #7698: pool-workers spinnen 20 ms tussen lagen → veel cores bezig zonder winst. `STRATA_POOL_SPIN_US=0`: zelfde tok/s, ±4 i.p.v. 14 cores; op een RTX 3060 + Qwen4-35B: CPU-tijd 52 → 26 s per 1000 tokens (met passieve host-waits). Test: config `strata-spin0`.
+- #8557: `STRATA_CPU_GOVERNOR=1` (lagere prioriteit, spin ≤50 µs) — Windows-voorstel; op Linux alleen de spin-cap relevant.
+- #7919: Qwen4-template zet "Reasoning effort is set to …" (±12 tokens) vóór de systeemprompt → `prompt_cache_root` schakelt uit. Fix aangekondigd 07-12 "voor de volgende update"; niet nagegaan of 0.1.79 hem heeft.
+- #9499: prompt-cache-missers op Windows/Balanced; op Linux 0.1.79 werkt hergebruik wel (eigen meting: 10k cache 0,1–0,2 s).
+- #8853: 3060 Compact-pack zonder MTP 69 tok/s, 262k ctx haalbaar; MTP-drafter is de VRAM-muur, niet de KV.
