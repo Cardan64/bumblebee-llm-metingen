@@ -45,3 +45,8 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 - #7919: Qwen4-template zet "Reasoning effort is set to …" (±12 tokens) vóór de systeemprompt → `prompt_cache_root` schakelt uit. Fix aangekondigd 07-12 "voor de volgende update"; niet nagegaan of 0.1.79 hem heeft.
 - #9499: prompt-cache-missers op Windows/Balanced; op Linux 0.1.79 werkt hergebruik wel (eigen meting: 10k cache 0,1–0,2 s).
 - #8853: 3060 Compact-pack zonder MTP 69 tok/s, 262k ctx haalbaar; MTP-drafter is de VRAM-muur, niet de KV.
+| 18-12 | Qwen4-origineel vs Swift-Heretic vs Swift gewoon (mmap, 3×63) | 174 / 159 / 159 van 189, snelheid gelijk | origineel = standaardkandidaat |
+| 18-12 | RAM-profiel (experts in RAM) + belaste hulp | engine weg bij 3,7 GiB vrij | afgewezen |
+| 18-12 | RAM 5 workers vs 3 | +5 % tok/s, CPU 99 vs 90 °C | 3 blijft |
+| 18-12 | `--resident-budget-gib 10` | 57/49 i.p.v. 75/67, engine weg | afgewezen |
+| 18-12 | GSQ Q3_K_XXS hulp + NL-systeemprompt | 51/63 vs Ora 54 | afgevallen |

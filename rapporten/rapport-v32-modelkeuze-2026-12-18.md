@@ -13,7 +13,7 @@ workers op RAM en RAM-gebruik vastpinnen.
   Swift-Heretic blijft op eigen naam (`swift-heretic`, alias `heretic`) voor RE/jailbreak.
 - **RAM-profiel (experts volledig in RAM) niet gebruiken naast de hulp:** de engine viel weg bij 3,7 GiB vrij en
   de swap groeide naar 4 GiB. mmap blijft.
-- **RAM vastpinnen** met `--resident-budget-gib N`: zie § RAM vastpinnen.
+- **RAM vastpinnen (`--resident-budget-gib`) afgewezen:** trager (57 i.p.v. 75 kort) en de engine viel weg.
 
 ## Intelligentie (zware test, 63 taken per run, xhigh)
 
@@ -64,7 +64,14 @@ met de hulp geladen en belast viel de engine na 11 taken weg (keten17; laagste v
 Strata-engine 0.1.79 heeft `--resident-budget-gib N`: de N GiB meest gebruikte experts staan vast in RAM, de
 rest via mmap/file-cache. RAM-gebruik ligt daarmee vast, zonder groei. Getest naast de belaste hulp:
 
-(resultaten volgen, keten20)
+| Profiel (hulp belast ernaast) | kort | lang | code | 2× | RAM vrij | stabiel |
+|---|---|---|---|---|---|---|
+| mmap (live, controle) | 75 | 67 | 128 | 90 | 23 GiB | ja |
+| mmap + `--resident-budget-gib 10` | 57 | 49 | 114 | 60 | 10,5–12,9 GiB | **nee**: engine weg na 5 taken (11 GiB vrij) |
+
+Pinnen is trager en instabiel in deze engine (0.1.79); 14 GiB daarom niet afgemaakt. **Afgewezen.**
+`STRATA_RAM_KEEP_GIB` (RAM vrijhouden) bestaat ook, maar 1 GiB vrij is te weinig voor systeem + hulp + diensten.
+mmap gebruikt vrij RAM al als file-cache en geeft het terug als iets anders het nodig heeft: dat is de beste vorm.
 
 ## Verstoringen tijdens de test
 
