@@ -50,3 +50,10 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 | 18-12 | RAM 5 workers vs 3 | +5 % tok/s, CPU 99 vs 90 °C | 3 blijft |
 | 18-12 | `--resident-budget-gib 10` | 57/49 i.p.v. 75/67, engine weg | afgewezen |
 | 18-12 | GSQ Q3_K_XXS hulp + NL-systeemprompt | 51/63 vs Ora 54 | afgevallen |
+| 18-12 | Heretic v3 UD-Q4_K_XL (mmap, 3×63) | 167/189, gepaard GELIJK aan origineel, snelheid gelijk | 2e keus uncensored |
+| 18-12 | JetBrains-fork + UD-Q3_K_XL + DFlash2, alle kernen | noodstop CPU 99 °C | kernen 1-3 zonder spin verplicht |
+| 18-12 | JetBrains-fork + Q3 + DFlash2 (c3) | 75/73/177/85, 54/63, RAM vrij 10 GiB | niet als hoofd |
+| 18-12 | JetBrains-fork + Q4 + DFlash2 | 72/69/162/73, 57/63 | code-snel (op naam) |
+| 18-12 | JetBrains-fork + Q4 + MTP | 82/79/115/89, 58/63, inlezen +15–42 %, gesprek −26 % | hoofd (proef) |
+| 18-12 | hoofd fork 64k / 96k / 128k | 2/2 naald alle drie; RAM min 6,9 / 6,9 / 4,6 GiB | 96k live |
+| 18-12 | hulp P100 64k (4 varianten) | laadt, crasht bij 1e verzoek (CUDA-pool OOM) | hulp blijft 32k |

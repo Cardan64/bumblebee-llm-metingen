@@ -7,13 +7,13 @@ Reports are in Dutch; this README summarises them in English.
 
 - CPU i5-11600K, **30 GiB RAM**, NVMe for model files
 - GPU 0: **RTX 3060 12 GB** (170 W); GPU 1: **Tesla P100 16 GB** (sm_60, FP32-only paths, 200 W)
-- Driver 580, CUDA 12; Linux
-- Engines: **Strata** (q4-lite engine 0.1.79, control 0.1.80–0.1.82), **llama.cpp** (builds of Nov–Dec 2026), llama-swap as router
+- Driver 580 (CUDA 13.0); Linux
+- Engines: **Strata** (q4-lite engine 0.1.79, control 0.1.80–0.1.82; JetBrains fork junie-0385cd90c = engine 0.1.77), **llama.cpp** (builds of Nov–Dec 2026), llama-swap as router
 
 ## Method
 
 - **Speed**: warm run after a cold warm-up pass; short (~370 tok), long (1500 tok), code edit (1820 tok), and two requests at once. tok/s generation.
-- **Prefill**: 10k and 20k token prompts, new and cached.
+- **Prefill**: 10k and 20k token prompts, new and cached; agent-style (`scripts/prefill-agent.py`) and long-context needle test (`scripts/lange-prompt.py`).
 - **Quality ("zware test")**: 21 tasks × 3 runs = 63 per run, reasoning effort xhigh: arithmetic, trick questions,
   regex, JSON extraction, sorting, five small coding tasks. Deterministic checks, no LLM judge. See `scripts/zwaar-testen.py`.
 - **Noise**: one run of 63 swings about ±4. Compare models paired per task over several runs
@@ -21,7 +21,32 @@ Reports are in Dutch; this README summarises them in English.
 - **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-lek-testen.py`).
 - Safety stop during tests: 3060 > 88 °C, P100 > 86 °C, CPU > 98 °C or free RAM < 2 GiB.
 
-## Key results (Dec 2026)
+## Current setup (18 Dec 2026, after v38)
+
+| Role | Engine / model | Settings | short / long / code / 2× tok/s | Quality |
+|---|---|---|---|---|
+| main (3060) | **JetBrains Strata fork** `junie-0385cd90c` + UD-Q4_K_XL + own MTP head | `--preset 12gb`, **96k ctx**, 2 slots, KV int8, 16k KV resident in VRAM (rest streamed from RAM), CPU pool cores 1-3, no spin | 82 / 79 / 115 / 89, prefill ~2000 tok/s | 58/63 (equal to upstream Strata) |
+| fast code (3060, by name) | same fork + UD-Q4_K_XL + DFlash2 drafter | 12gb preset, 64k | 72 / 69 / **162** / 73 | 57/63 |
+| uncensored (3060, by name) | upstream Strata + Heretic v3 UD-Q4_K_XL | mmap experts | ~75 / 70 / 128 / 90 | 167/189 (equal to original) |
+| helper (P100) | llama.cpp sm_60 FP32 build + Qwen4 Ora 3.5 bpw + multilingual LoRA + MTP + vision | 32k, KV q8 | ~44 / 42 / 54 | 53–55/63 |
+
+Free RAM with main + helper loaded: ~7 GiB idle, 5.0 GiB minimum with two ~80k prompts at once.
+
+**What changed on 18 Dec (v33–v38, report `rapporten/rapport-v33-v38-jetbrains-fork-context-2026-12-18.md`):**
+
+- The JetBrains fork reads prompts 15–42 % faster than upstream Strata with mmap experts, and an agent-style
+  conversation (8k start, +2k per turn) waits 26 % less per turn (2.3 vs 3.2 s). Generation +10 % on text, −10 % on code.
+  Cost: ~14 GiB less free RAM. Quality paired-equal.
+- Context: the fork keeps 16k KV per layer in VRAM and streams the rest from RAM, so more context costs RAM, not VRAM.
+  64k → 96k cost nothing extra; 128k left 4.6 GiB free without the helper. Needle tests (word at the start, fact in the
+  middle) passed 2/2 at 56k, 87k and 119k tokens, ~1900 tok/s prefill.
+- The helper on the P100 *loads* at 64k but crashes on the first request (CUDA pool OOM): measuring load alone is misleading.
+- Heretic v3 (uncensored, same unsloth format) is paired-equal to the original.
+- JetBrains' 200 tok/s claim is an RTX 4090 capped to 12 GB; on a 3060 the fork + Q3 + DFlash2 gives 177 tok/s on code
+  but needs the CPU pool limited (all cores hit 99 °C).
+- NVIDIA's NVFP4 checkpoint (46.9 GB) needs Blackwell + vLLM/SGLang: not usable on Ampere/Pascal.
+
+## Earlier results (17–18 Dec, upstream Strata)
 
 **Main model on the RTX 3060 alone (Strata, Qwen4-35B-A3B UD-Q4_K_XL, experts via mmap, MTP, KV int8, 64k):**
 
@@ -51,7 +76,7 @@ the 3060 alone for one request), effort high instead of xhigh (−2), several un
 
 ## Contents
 
-- `rapporten/` — full reports v25–v32 (Dutch)
+- `rapporten/` — full reports v25–v38 (Dutch)
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome
 - `scripts/` — the test harness (bash + Python, OpenAI-compatible endpoint) and the paired comparison tool
 
