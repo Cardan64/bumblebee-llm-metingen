@@ -32,6 +32,19 @@ Reports are in Dutch; this README summarises them in English.
 
 Free RAM with main + helper loaded: ~7 GiB idle, 5.0 GiB minimum with two ~80k prompts at once.
 
+**What changed on 21 Dec (v42–v43, report `rapporten/rapport-v42-v43-luce-mtp-2026-12-21.md`):**
+
+- **MTP draft depth does not matter on Strata here.** `--spec 2/3/4` on the JetBrains fork gave 82/78/120/86,
+  83/78/113/91 and 79/77/113/88 tok/s (short/long/code/2×): equal within noise. Strata counts the verify token, so the
+  default `spec 3` is already Unsloth's recommended draft depth 2. Unsloth's updated MTP head (7 Dec) was already in our
+  UD-Q4_K_XL file (same sha256 as the Hub commit).
+- **LuceQwen4-35B-Fast** (Lucebox, concise-reasoning finetune of Qwen4-35B-A3B, UD-Q4_K_XL; its PLE shard is
+  byte-identical to Unsloth's) on the same RTX 3060 route as our main model, 63 tasks at xhigh:
+  **54/63 vs 55/63, paired equal** (−1.6 pt, 95 % CI [−7.4, 4.3]); same tok/s and prefill; **43 % fewer output tokens**
+  (42.8k vs 75.3k) and **5.4 s less per task** (8.1 vs 13.5 s, CI [−8.2, −2.6]). Slightly more English leaking into
+  Dutch answers (37.6 vs 33.3 per 1000 words, 0 CJK). On llama.cpp over both cards (21 tasks): 18 vs 19/21, −51 % tokens.
+  Of all the tricks in the "max tok/s" genre, fewer thinking tokens was the only one that moved our wall-clock time.
+
 **What changed on 18 Dec (v33–v38, report `rapporten/rapport-v33-v38-jetbrains-fork-context-2026-12-18.md`):**
 
 - The JetBrains fork reads prompts 15–42 % faster than upstream Strata with mmap experts, and an agent-style

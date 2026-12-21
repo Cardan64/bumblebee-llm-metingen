@@ -37,10 +37,10 @@ wacht() { # noodstop-bewaking elke 10 s
     if (( t0 > 88 || t1 > 86 || ${cpu:-0} > 98 || ram < 2048 )); then
       echo "!! $(date +%H:%M:%S) NOODSTOP: 3060 ${t0}°C P100 ${t1}°C CPU ${cpu}°C RAM ${ram} MiB" | tee -a "$UIT/noodstop.log"
       [[ -n "$SPID" ]] && kill "$SPID" 2>/dev/null; pkill -f "llama-server.*--port $P" 2>/dev/null; [[ -n "$S82" ]] && "$S82" launch --stop >/dev/null 2>&1
-      pkill -f 'strata --serve' 2>/dev/null; exit 0; fi
+      pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null; exit 0; fi
   done; }
 opruimen() { [[ -n "$GPID" ]] && kill "$GPID" 2>/dev/null; [[ -n "$SPID" ]] && kill "$SPID" 2>/dev/null; sleep 3
-  pkill -f "llama-server.*--port $P" 2>/dev/null; pkill -f 'strata --serve' 2>/dev/null
+  pkill -f "llama-server.*--port $P" 2>/dev/null; pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null
   [[ $C == strata-main* ]] && STRATA_UPDATE_CHECK=0 "$S82" launch --stop >/dev/null 2>&1
   [[ -n "$MPID" ]] && kill "$MPID" 2>/dev/null
   if [[ "${HOUD_UIT:-}" != 1 ]]; then echo ">> $(date +%H:%M) llama-swap weer starten"; systemctl --user start llama-swap.service; fi; }
@@ -69,10 +69,11 @@ case $C in
       "$HIER/../llama-swap/strata-swift-heretic-3060-mmap.json" > "$UIT/profiel.json"
     ( cd /tmp && STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0 STRATA_UPDATE_CHECK=0 STRATA_BATCH_MTP=1 exec "$S" serve --profile "$UIT/profiel.json" \
         --host 127.0.0.1 --port $P --parallel 2 ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
-  strata-ram-c5|strata-q4o-ram-c3|strata-q4o-ram-c5|strata-swiftg-ram-c3|strata-q4o-mmap-c3|strata-swiftg-mmap-c3|strata-heretic-mmap-c3)   # 18-12 (akkoord eigenaar): RAM-profiel, 5 workers (standaard) vs 3; Qwen4-origineel en gewone Swift in exact hetzelfde profiel
+  strata-ram-c5|strata-q4o-ram-c3|strata-q4o-ram-c5|strata-swiftg-ram-c3|strata-q4o-mmap-c3|strata-swiftg-mmap-c3|strata-heretic-mmap-c3|strata-h3-mmap-c3)   # 18-12 (akkoord eigenaar): RAM-profiel, 5 workers (standaard) vs 3; Qwen4-origineel en gewone Swift in exact hetzelfde profiel
     case $C in
       *q4o*)    PK=/mnt/nvme/packs/qwen4-35b-a3b-ud-q4_k_xl; NT=/mnt/nvme/models/qwen4-35b-a3b/prepared/UD-Q4_K_XL/trunk40.gguf; MN=qwen4-35b-a3b-ud-q4_k_xl ;;
       *swiftg*) PK=/mnt/nvme/packs/swift-gewoon-q4_k_xl; NT=/mnt/nvme/models/swift-gewoon/trunk40.gguf; MN=swift-gewoon-q4_k_xl ;;
+      *h3*)     PK=/mnt/nvme/packs/qwen4-heretic-v3-ud-q4_k_xl; NT=/mnt/nvme/models/qwen4-heretic-v3/q4xl/trunk40.gguf; MN=qwen4-heretic-v3-ud-q4_k_xl ;;   # v33: Heretic v3 van het origineel
       *)        PK=/mnt/nvme/packs/swift-heretic-ud-q4_k_xl; NT=/mnt/nvme/models/swift-heretic/trunk40.gguf; MN=swift-heretic-ud-q4_k_xl ;;
     esac
     jq --arg l "$UIT/engine.log" --argjson p $P --arg pk "$PK" --arg nt "$NT" --arg mn "$MN" --arg ram "$([[ $C == *ram* ]] && echo 1)" '(.args,.args_written,.args_derived) |= (map(select($ram == "" or . != "--mmap-experts"))
@@ -141,9 +142,17 @@ case $C in
       > "$UIT/serve.log" 2>&1 & SPID=$! ;;
   ora-lora)      # live hulp + meertalige-fix-LoRA (alleen output-laag, minder Engels/Chinees in NL)
     CUDA_VISIBLE_DEVICES=1 $SCOPE $LS -m $ORA $H --spec-type draft-mtp --spec-draft-n-max 1 --lora /mnt/nvme/models/lora/qwen4-35b-a3b-multilingual-fix.gguf > "$UIT/serve.log" 2>&1 & SPID=$! ;;
-  ora-sm60|ora-sm60-18|ora-v110)   # live hulp (+LoRA) op P100-builds: SM_60-FP32-fix (llama.cpp #25593), +18 passende P100-patches, of v1.1.0 + alle 53 (shinbunbun)
-    case $C in ora-sm60) B=$HOME/llama-mtp-test/src-2026-12-17-sm60;; ora-sm60-18) B=/mnt/nvme/scratch/p100-check/sm60-18;; *) B=/mnt/nvme/scratch/p100-check/llama-v110;; esac
+  ora-sm60|ora-sm60-18|ora-v110|ora-xmad|ora-kmic|ora-kmic-ub256|ora-kmic-nomm)   # 19-12: ora-xmad = live dp4a-build, ora-kmic = Kmic-68 p100-optimizations; live hulp (+LoRA) op P100-builds: SM_60-FP32-fix (llama.cpp #25593), +18 passende P100-patches, of v1.1.0 + alle 53 (shinbunbun)
+    case $C in ora-kmic-nomm) B=$HOME/llama-mtp-test/kmic/src; ln -sfn build-opt $B/build; H=${H/--mmproj $MMP/};; ora-kmic-ub256) B=$HOME/llama-mtp-test/kmic/src; ln -sfn build-opt $B/build; H=${H/-ub 512/-ub 256};; ora-xmad) B=$HOME/llama-mtp-test/src-2026-12-19-sm60-xmad;; ora-kmic) B=$HOME/llama-mtp-test/kmic/src; ln -sfn build-opt $B/build;; ora-sm60) B=$HOME/llama-mtp-test/src-2026-12-17-sm60;; ora-sm60-18) B=/mnt/nvme/scratch/p100-check/sm60-18;; *) B=/mnt/nvme/scratch/p100-check/llama-v110;; esac
     CUDA_VISIBLE_DEVICES=1 $SCOPE $B/build/bin/llama-server -m $ORA $H --spec-type draft-mtp --spec-draft-n-max 1 --lora /mnt/nvme/models/lora/qwen4-35b-a3b-multilingual-fix.gguf > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  glm47-q3)   # 19-12 kandidaat-hulp: GLM-4.7-Flash (30B-A3B, Z.ai) UD-Q3_K_XL op live hulp-build (dp4a), geen mmproj/LoRA/MTP
+    CUDA_VISIBLE_DEVICES=1 $SCOPE $HOME/llama-mtp-test/src-2026-12-19-sm60-xmad/build/bin/llama-server -m $M/glm47-flash/GLM-4.7-Flash-UD-Q3_K_XL.gguf ${H/--mmproj $MMP/} --min-p 0.01 --repeat-penalty 1.0 > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  cascade3-p100)   # 19-12 kandidaat-hulp: Nemotron Cascade-3 LayerFit-Q2_0_M op live hulp-build (dp4a), NVIDIA-sampling, geen mmproj/LoRA/MTP
+    CUDA_VISIBLE_DEVICES=1 $SCOPE $HOME/llama-mtp-test/src-2026-12-19-sm60-xmad/build/bin/llama-server -m $M/cascade3/Nemotron-Labs-Cascade-3-30B-A3B-LayerFit-Q2_0_M.gguf ${H/--mmproj $MMP/} --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  cascade3-duo)   # 19-12 kandidaat duo: Cascade-3 Q4_K_XL over 3060+P100 (build 60;86), 64k, 2 slots kv-unified, NVIDIA-sampling
+    $HOME/llama-mtp-test/src-2026-12-17-sm60/build/bin/llama-server -m $M/cascade3/Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_XL.gguf --host 127.0.0.1 --port $P --no-slots -fa on -b 2048 -ub 1024 --jinja -c 65536 -ngl 99 --parallel 2 --kv-unified -ts ${C3_TS:-0.40,0.60} --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  cascade3-duo-rb)   # 20-12 afstemproef: als cascade3-duo + denkbudget (C3_RB, standaard 4096) met afrondbericht
+    $HOME/llama-mtp-test/src-2026-12-17-sm60/build/bin/llama-server -m $M/cascade3/Nemotron-Labs-Cascade-3-30B-A3B-Q4_K_XL.gguf --host 127.0.0.1 --port $P --no-slots -fa on -b 2048 -ub 1024 --jinja -c 65536 -ngl 99 --parallel 2 --kv-unified -ts ${C3_TS:-0.40,0.60} --temp 1.0 --top-p 0.95 --top-k 0 --min-p 0 --reasoning-budget ${C3_RB:-4096} --reasoning-budget-message " Time is up. I will stop thinking now and give the final answer." > "$UIT/serve.log" 2>&1 & SPID=$! ;;
   ora-v110-nomm)   # v1.1.0 + 53 patches zonder mmproj (met mmproj OOM bij 10k-prefill op 16 GB, 17-12)
     B=/mnt/nvme/scratch/p100-check/llama-v110
     CUDA_VISIBLE_DEVICES=1 $SCOPE $B/build/bin/llama-server -m $ORA ${H/--mmproj $MMP/} --spec-type draft-mtp --spec-draft-n-max 1 --lora /mnt/nvme/models/lora/qwen4-35b-a3b-multilingual-fix.gguf > "$UIT/serve.log" 2>&1 & SPID=$! ;;
@@ -157,6 +166,56 @@ case $C in
   quasar-n1|quasar-n2|quasar-n3)   # QUASAR Q2_K_XL, MTP 07-12 ingebouwd
     N=${C#quasar-n}
     CUDA_VISIBLE_DEVICES=1 $SCOPE $LS -m $QUA $H --spec-type draft-mtp --spec-draft-n-max $N > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  jb-q3-df2|jb-q3-df2-p1|jb-q3-df2-c3)   # v34 (18-12, akkoord eigenaar): JetBrains Strata-fork junie-0385cd90c + unsloth UD-Q3_K_XL + incoai DFlash2 (q4_0-selq4), hun 12gb-preset, 64k, alleen 3060; -p1 = 1 verzoek tegelijk
+    JB=$HOME/.local/opt/strata-jb/junie-0385cd90c; Q=$M/qwen4-ud-q3xl; NP=2; [[ $C == *-p1 ]] && NP=1; EV=(); [[ $C == *-c3 ]] && EV=(STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0)   # -c3 = CPU zoals live (v31)
+    ( cd /tmp && exec env "${EV[@]}" CUDA_VISIBLE_DEVICES=0 "$JB/run-strata.sh" "$Q/prepared/Qwen4-35B-A3B-UD-Q3_K_XL" \
+        --draft-model $M/qwen4-dflash2-incoai/qwen4-dflash2-incoai.q4_0-selq4.pack --preset 12gb --ctx-size 65536 --parallel $NP \
+        --host 127.0.0.1 --port $P ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  lcpp-unsloth|lcpp-luce)   # v42 (21-12, akkoord eigenaar "ja ga"): sneltest LuceQwen4-35B-Fast (korter denken) vs basis unsloth UD-Q4_K_XL, zelfde llama.cpp-route als lcpp-beide-n1 (45/55, MTP n1, f16-KV)
+    MF=$M/qwen4-unsloth-xl/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf; [[ $C == *luce ]] && MF=$M/luceqwen4-fast/LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf
+    $LS -m $MF --ple $PLE $L -ctk f16 -ctv f16 --parallel 1 --spec-draft-n-max 1 -ts 0.45,0.55 > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  jb-q4-mtp-s2|jb-q4-mtp-s4)   # v42 (21-12, akkoord eigenaar): als jb-q4-mtp-c3 (bundel mtp_spec 3) maar --spec 2/4 (Unsloth: draft-diepte 2 beste; K telt bij Strata het controletoken mee?)
+    JB=$HOME/.local/opt/strata-jb/junie-0385cd90c; K=${C#jb-q4-mtp-s}
+    ( cd /tmp && exec env STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0 CUDA_VISIBLE_DEVICES=0 "$JB/run-strata.sh" $M/qwen4-jb-q4xl/Qwen4-35B-A3B-UD-Q4_K_XL \
+        --drafting on --spec $K --preset 12gb --ctx-size 65536 --parallel 2 --host 127.0.0.1 --port $P ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  jb-q4-df2-c3|jb-q4-mtp-c3|jb-tc-mtp-c3|jb-luce-mtp-c3)   # v35 (+v42 jb-luce) (18-12, akkoord eigenaar): JetBrains-fork + onze UD-Q4_K_XL (= hoofd), 12gb-preset, 64k, 2 slots, CPU zoals live; df2 = DFlash2, mtp = eigen MTP-kop
+    JB=$HOME/.local/opt/strata-jb/junie-0385cd90c; DR=(--drafting on); [[ $C == *df2* ]] && DR=(--draft-model $M/qwen4-dflash2-incoai/qwen4-dflash2-incoai.q4_0-selq4.pack)
+    BUN=$M/qwen4-jb-q4xl/Qwen4-35B-A3B-UD-Q4_K_XL; [[ $C == jb-tc-* ]] && BUN=$M/thinkingcap/ThinkingCap-Qwen4-35B-A3B-Q4_K_XL; [[ $C == jb-luce-* ]] && BUN=$M/luce-jb-q4xl/LuceQwen4-35B-Fast-UD-Q4_K_XL   # v40: ThinkingCap (korter denken), verder identiek aan hoofd
+    ( cd /tmp && exec env STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0 CUDA_VISIBLE_DEVICES=0 "$JB/run-strata.sh" $BUN \
+        "${DR[@]}" --preset 12gb --ctx-size 65536 --parallel 2 --host 127.0.0.1 --port $P ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  muse-beide|muse-df|muse-df7|muse-df15|muse-df-q8|muse-df-d0|muse-meta-df|muse-meta-df4)   # v39 (19-12, akkoord eigenaar): Meta Muse Glimmer 1.5 30B dense, unsloth UD-Q4_K_XL, laagsplitsing over beide kaarten
+    # instellingen Meta/unsloth: temp 1.0, top_p 0.95, top_k 64, reasoning_effort xhigh; DFlash-2 block 16 (n-max > 15 wordt 15); f16-KV (13 globale lagen, ±1 KiB/token/laag)
+    MG=$M/muse-glimmer-1.5; DF=(); KV="-ctk f16 -ctv f16"; MF=$MG/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+    case $C in muse-df|muse-df15|muse-df-d0) DF=(-md $MG/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf -ngld 99 --spec-type draft-dflash --spec-draft-n-max 15) ;;
+               muse-df7) DF=(-md $MG/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf -ngld 99 --spec-type draft-dflash --spec-draft-n-max 7) ;;
+               muse-df-q8) DF=(-md $MG/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf -ngld 99 --spec-type draft-dflash --spec-draft-n-max 15); KV="-ctk q8_0 -ctv q8_0" ;; esac
+    [[ $C == muse-meta-df4 ]] && { MF=$MG/meta/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf; DF=(-md $MG/meta/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf -ngld 99 -devd CUDA1 --spec-type draft-dflash --spec-draft-n-max 4); }   # v39 beste uit sweep: n4, drafter P100, -ts 0.66,0.34 -ub 512
+    [[ $C == muse-meta-df ]] && { MF=$MG/meta/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf; DF=(-md $MG/meta/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf -ngld 99 --spec-type draft-dflash --spec-draft-n-max 15); }   # Meta officiële Q4_K (exacte QAT-codes)
+    ${MUSE_LS:-$LS} -m $MF ${L/--spec-type draft-mtp/} $KV --parallel 1 -ts ${MUSE_TS:-0.42,0.58} \
+      --temp 1.0 --top-p 0.95 --top-k 64 "${DF[@]}" ${MUSE_EXTRA:-} > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  p100zzz|p100zzz-*)   # v41 (19-12, akkoord eigenaar): zzzprojectpage P100-Strata-Special-Kernels op Strata v0.2.25 (781d7d5) + full patch, alleen P100.
+    # Hun run/qwen4-35b-q4kxl.json met RadixArk DFlash2; afwijkingen door 30 GiB RAM: --ple-io mmap (onze unsloth-shard-2-PLE i.p.v. Q8-engram in RAM),
+    # --mmap-experts, 64k i.p.v. 256K, gesprekscache 2 GiB i.p.v. 16, geen CPU-vision. -ram = zonder --mmap-experts.
+    ZS=/mnt/nvme/src/p100-zzz/Strata-qwen4; ZM=$M/qwen4-p100zzz; ZT=$M/qwen4-35b-a3b/prepared/UD-Q4_K_XL/trunk40.gguf
+    ZK="/mnt/nvme/src/p100-zzz/kernels/qwen4 35b a3b patches/run/qwen4-35b-q4kxl.json"; DFP=$M/qwen4-dflash2-radixark/qwen4-35b-a3b-dflash2.q4_0-selq4.pack
+    jq --arg exe "$ZS/build-q4lite-$([[ $C == *-g3060* ]] && echo sm86 || echo sm60)/strata" --argjson gpu "$([[ $C == *-g3060* ]] && echo 0 || echo 1)" --arg zs "$ZS" --arg pk "$ZM/packs/ud-q4kxl" --arg nt "$ZT" --arg ple "$PLE" --arg dfp "$DFP" \
+       --arg prof "$ZM/packs/expert-profile-qwen4-40x256.bin" --arg l "$UIT/engine.log" --argjson p $P --arg mm "$([[ $C == *-ram* ]] || echo 1)" --arg nl "$([[ $C == *-nl* ]] && echo 1)" --arg dc "$([[ $C == *-dc50* ]] && echo 0.50)" --arg vr "$([[ $C == *-vr384* ]] && echo 384)" '
+      def sw(f; v): (index(f)) as $i | if $i == null then . else .[$i+1] = v end;
+      .exe=$exe | .cwd=$zs | .dflash2.pack=$dfp | .tokenizer=($pk+"/tokenizer") | .log=$l | .port=$p | .gpu=$gpu | .lib_dirs=[] | del(.vision)
+      | .user_args |= (if $dc != "" then sw("--draft-conf";$dc) else . end) | .args |= (sw("--pack";$pk) | sw("--native";$nt) | sw("--native-dense-gguf";$nt) | sw("--ple-gguf";$ple) | sw("--expert-profile";$prof)
+          | sw("--expert-profile-save";$prof) | sw("--draft-model";$dfp) | sw("--mtp-draft-vocab";(if $nl == "1" then "/mnt/nvme/models/qwen4-35b-a3b/prepared/UD-Q4_K_XL/mtp-rt/draft_vocab.bin" else ($zs+"/terminal/data/draft_vocab_en.bin") end))
+          | (if $dc != "" then sw("--draft-conf";$dc) else . end) | (if $vr != "" then sw("--vram-reserve-mib";$vr) else . end) | sw("--max-context";"65536") | sw("--ple-io";"mmap") | sw("--conversation-cache-mib";"2048") | map(select(. != "--vision"))
+          | if $mm == "1" then . + ["--mmap-experts"] else . end)' "$ZK" > "$UIT/profiel.json" || exit 2
+    ( cd "$ZS" && exec env $([[ $C == *-c3* ]] && echo STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0) CUDA_DEVICE_ORDER=PCI_BUS_ID PYTHONPATH="$ZS/terminal" STRATA_ALLOWED_HOSTS=localhost,127.0.0.1 \
+        "$ZS/.venv/bin/python" "$ZS/terminal/serve/server.py" --engine strata --config "$UIT/profiel.json" --port $P ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  nano-q3|nano-q3-mtp)   # 21-12 (akkoord eigenaar): Mistral 5 Nano 95B-A7B, roman220220 Q3_K (45,7 GB), nieuwe build llama-nano (7eac9b5, 60;86).
+    # Past niet in 28 GB VRAM: --fit (standaard) verdeelt over 3060+P100, rest experts via mmap in RAM. Mistral-sampling 1.0/1.0/min_p 0.005.
+    # Nano kent alleen low|high|max → snelheid met DENK_JSON low; zware test met EFFORT=high.
+    SP=(); [[ $C == *mtp ]] && SP=(--spec-type draft-mtp --spec-draft-n-max ${NANO_N:-1})
+    [[ -n ${NANO_RB:-} ]] && SP+=(--reasoning-budget "$NANO_RB" --reasoning-budget-message "Thinking time is over. I must now write the final answer.")
+    /mnt/nvme/llama-nano/build/bin/llama-server -m $M/mistral5-nano/Mistral-5-Nano-95B-A7B-Q3_K.gguf --host 127.0.0.1 --port $P --no-slots \
+      -fa on -ctk q8_0 -ctv q8_0 -c 32768 --parallel 1 --cache-ram 0 -b 2048 -ub 1024 --jinja \
+      --temp 1.0 --top-p 1.0 --min-p 0.005 "${SP[@]}" ${NANO_EXTRA:-} > "$UIT/serve.log" 2>&1 & SPID=$! ;;
   *) echo "onbekende config $C"; exit 2 ;;
 esac
 
@@ -179,7 +238,7 @@ rg -o "draft acceptance rate = [0-9.]+|drafts accepted [0-9]+ of [0-9]+" "$UIT/s
 if [[ -n "$MODUS" ]]; then
   R=1; [[ $MODUS == zwaar ]] && R=3
   echo ">> $(date +%H:%M) zware test (xhigh, $R run)"
-  HOST=127.0.0.1 MODEL=$C EFFORT=xhigh timeout 6000 python3 -u -I "$HIER/zwaar-testen.py" $P $C "$UIT" $R > "$UIT/zwaar.txt" 2>&1
+  HOST=127.0.0.1 MODEL=$C EFFORT=${EFFORT:-xhigh} timeout ${ZWAAR_TIMEOUT:-6000} python3 -u -I "$HIER/zwaar-testen.py" $P $C "$UIT" $R > "$UIT/zwaar.txt" 2>&1
   rg "ZWAAR|per taak" "$UIT/zwaar.txt"
   awk -F'[(s,]' '/GOED|FOUT/{n++; t+=$2} END{if(n) printf "   gem. %.1f s per taak (%d taken)\n", t/n, n}' "$UIT/zwaar.txt"
 fi

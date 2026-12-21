@@ -57,3 +57,7 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 | 18-12 | JetBrains-fork + Q4 + MTP | 82/79/115/89, 58/63, inlezen +15–42 %, gesprek −26 % | hoofd (proef) |
 | 18-12 | hoofd fork 64k / 96k / 128k | 2/2 naald alle drie; RAM min 6,9 / 6,9 / 4,6 GiB | 96k live |
 | 18-12 | hulp P100 64k (4 varianten) | laadt, crasht bij 1e verzoek (CUDA-pool OOM) | hulp blijft 32k |
+| 21-12 | Strata JB-fork `--spec 2/3/4` (MTP-diepte) | 82/78/120/86 · 83/78/113/91 · 79/77/113/88 | gelijk; spec 3 blijft |
+| 21-12 | Unsloth MTP-update (07-12) | al in onze UD-Q4_K_XL (sha256 gelijk aan Hub) | al live |
+| 21-12 | LuceQwen4-35B-Fast vs unsloth, llama.cpp duo, 21 taken | 18 vs 19/21, tokens −51 %, tok/s gelijk | kandidaat |
+| 21-12 | LuceQwen4-35B-Fast op hoofd-route (JB-fork + MTP), 63 taken | 54 vs 55/63 GELIJK, tokens −43 %, tijd/taak −5,4 s (BI [−8,2; −2,6]), NL-lek 37,6 vs 33,3 | kandidaat (niet live) |
