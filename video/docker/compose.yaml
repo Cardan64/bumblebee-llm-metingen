@@ -1,0 +1,32 @@
+# ComfyUI met LTX-2.5 alleen op de RTX 3060 (20-12-2026).
+# De P100 blijft vrij voor een taalmodel; poort alleen lokaal.
+name: comfyui
+services:
+  comfyui:
+    image: local/comfyui:ltx25
+    container_name: comfyui
+    restart: "no"
+    command: ["python", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--disable-auto-launch", "--reserve-vram", "1.2", "--offline"]   # 22-12: --offline erbij
+    ports:
+      - "127.0.0.1:8188:8188"
+    environment:
+      - HF_HUB_OFFLINE=1
+      - DO_NOT_TRACK=1
+      - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
+    volumes:
+      - /mnt/nvme/comfyui/models:/opt/ComfyUI/models
+      - /mnt/nvme/comfyui/input:/opt/ComfyUI/input
+      - /mnt/nvme/comfyui/output:/opt/ComfyUI/output
+      - /mnt/nvme/comfyui/user:/opt/ComfyUI/user
+    mem_limit: 22g        # getest 20-12: piek ±19 GB; beschermt hulp/Hermes tegen geheugentekort
+    memswap_limit: 22g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["GPU-VUL-IN"]   # UUID van je kaart: nvidia-smi -L
+              capabilities: [gpu, video]
+    networks: [comfy]
+networks:
+  comfy: {}

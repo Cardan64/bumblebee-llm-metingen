@@ -87,9 +87,29 @@ quality equal with less English leakage.
 (slower, thinking runaway), DFlash2 drafting, llama.cpp MoE cache on the 3060, two-card duo setups (slower than
 the 3060 alone for one request), effort high instead of xhigh (−2), several uncensored/distilled variants.
 
+## Local video: LTX-2.5 on the RTX 3060 (3–22 Dec 2026)
+
+Setup and scripts in `video/`, full report in `rapporten/rapport-video-ltx-2026-12-23.md`. Mostly single runs; image
+quality was judged by eye.
+
+| Test | Result |
+|---|---|
+| LTX-2.3, 768x512, 97 frames, cold | 162 s |
+| LTX-2.5 two-stage, same clip and seed | **87 s**, cleaner image |
+| LTX-2.5 with everything on the 3060, LLM running on the P100 | 102 s per 4 s clip, LLM at 41–44 tok/s (normally ~47) |
+| 20 s vertical film, 5 scenes, 1080x1920, 48 fps | 1192 s |
+| 20 s film with SeedVR2 upscaling, 1920x1080 | 3318 s |
+| 15-shot episode, 106 s | 1610 s |
+
+- LTX-2.5 22B Q4_K_M peaks at 11.8 GB VRAM. The text encoder runs briefly on the 3060; on the CPU it took twice as long and hit 100 °C.
+- Subjects drift after 3–4 chained scenes. Restarting from the photo after two helped.
+- SeedVR2 to 720p plus lanczos looked nearly the same as direct 1080p and was 2.6× faster per frame.
+- Torch 2.14 breaks on Pascal cards through its Triton overrides; `video/docker/bumblebee_patches` turns them off.
+
 ## Contents
 
-- `rapporten/` — full reports v25–v38 (Dutch)
+- `rapporten/` — full reports v25–v43 and video (Dutch)
+- `video/` — ComfyUI setup and scripts for local video
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome
 - `scripts/` — the test harness (bash + Python, OpenAI-compatible endpoint) and the paired comparison tool
 

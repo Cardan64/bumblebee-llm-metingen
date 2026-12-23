@@ -1,0 +1,7 @@
+# Image LTX-2.5 (20-12-2026): basisimage + elix3r-patch op ComfyUI-GGUF (zelfde commit 6ea2651 als getest).
+# Bouwen: docker build -t local/comfyui:v0.47.1 . && docker build -f Dockerfile.ltx25 -t local/comfyui:ltx25 .
+FROM local/comfyui:v0.47.1
+USER root
+COPY patch_gguf_loader.py /tmp/patch_gguf_loader.py
+RUN python -I /tmp/patch_gguf_loader.py /opt/ComfyUI/custom_nodes/ComfyUI-GGUF/loader.py && rm /tmp/patch_gguf_loader.py
+USER comfy
