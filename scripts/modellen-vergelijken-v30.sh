@@ -37,10 +37,10 @@ wacht() { # noodstop-bewaking elke 10 s
     if (( t0 > 88 || t1 > 86 || ${cpu:-0} > 98 || ram < 2048 )); then
       echo "!! $(date +%H:%M:%S) NOODSTOP: 3060 ${t0}°C P100 ${t1}°C CPU ${cpu}°C RAM ${ram} MiB" | tee -a "$UIT/noodstop.log"
       [[ -n "$SPID" ]] && kill "$SPID" 2>/dev/null; pkill -f "llama-server.*--port $P" 2>/dev/null; [[ -n "$S82" ]] && "$S82" launch --stop >/dev/null 2>&1
-      pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null; exit 0; fi
+      pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null; pkill -f '^/mnt/nvme/strata-0239/' 2>/dev/null; pkill -f '^/mnt/nvme/src/qwen4-fast/' 2>/dev/null; exit 0; fi
   done; }
 opruimen() { [[ -n "$GPID" ]] && kill "$GPID" 2>/dev/null; [[ -n "$SPID" ]] && kill "$SPID" 2>/dev/null; sleep 3
-  pkill -f "llama-server.*--port $P" 2>/dev/null; pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null
+  pkill -f "llama-server.*--port $P" 2>/dev/null; pkill -f 'strata --serve' 2>/dev/null; pkill -f 'strata-jb/' 2>/dev/null; pkill -f 'build-q4lite-sm[0-9]*/strata' 2>/dev/null; pkill -f '^/mnt/nvme/strata-0239/' 2>/dev/null; pkill -f '^/mnt/nvme/src/qwen4-fast/' 2>/dev/null
   [[ $C == strata-main* ]] && STRATA_UPDATE_CHECK=0 "$S82" launch --stop >/dev/null 2>&1
   [[ -n "$MPID" ]] && kill "$MPID" 2>/dev/null
   if [[ "${HOUD_UIT:-}" != 1 ]]; then echo ">> $(date +%H:%M) llama-swap weer starten"; systemctl --user start llama-swap.service; fi; }
@@ -182,7 +182,7 @@ case $C in
     JB=$HOME/.local/opt/strata-jb/junie-0385cd90c; DR=(--drafting on); [[ $C == *df2* ]] && DR=(--draft-model $M/qwen4-dflash2-incoai/qwen4-dflash2-incoai.q4_0-selq4.pack)
     BUN=$M/qwen4-jb-q4xl/Qwen4-35B-A3B-UD-Q4_K_XL; [[ $C == jb-tc-* ]] && BUN=$M/thinkingcap/ThinkingCap-Qwen4-35B-A3B-Q4_K_XL; [[ $C == jb-luce-* ]] && BUN=$M/luce-jb-q4xl/LuceQwen4-35B-Fast-UD-Q4_K_XL   # v40: ThinkingCap (korter denken), verder identiek aan hoofd
     ( cd /tmp && exec env STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0 CUDA_VISIBLE_DEVICES=0 "$JB/run-strata.sh" $BUN \
-        "${DR[@]}" --preset 12gb --ctx-size 65536 --parallel 2 --host 127.0.0.1 --port $P ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+        "${DR[@]}" --preset 12gb --ctx-size 65536 --parallel 2 --host 127.0.0.1 --port $P ${JB_EXTRA:-} ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
   muse-beide|muse-df|muse-df7|muse-df15|muse-df-q8|muse-df-d0|muse-meta-df|muse-meta-df4)   # v39 (19-12, akkoord eigenaar): Meta Muse Glimmer 1.5 30B dense, unsloth UD-Q4_K_XL, laagsplitsing over beide kaarten
     # instellingen Meta/unsloth: temp 1.0, top_p 0.95, top_k 64, reasoning_effort xhigh; DFlash-2 block 16 (n-max > 15 wordt 15); f16-KV (13 globale lagen, ±1 KiB/token/laag)
     MG=$M/muse-glimmer-1.5; DF=(); KV="-ctk f16 -ctv f16"; MF=$MG/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
@@ -216,6 +216,30 @@ case $C in
     /mnt/nvme/llama-nano/build/bin/llama-server -m $M/mistral5-nano/Mistral-5-Nano-95B-A7B-Q3_K.gguf --host 127.0.0.1 --port $P --no-slots \
       -fa on -ctk q8_0 -ctv q8_0 -c 32768 --parallel 1 --cache-ram 0 -b 2048 -ub 1024 --jinja \
       --temp 1.0 --top-p 1.0 --min-p 0.005 "${SP[@]}" ${NANO_EXTRA:-} > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  st-*)   # v44 (23-12, akkoord eigenaar "test al je bevindingen"): Strata 0.2.39 los in /mnt/nvme/strata-0239 (eigen XDG-mappen, raakt de live Strata niet);
+    # profiel = $V44_PROF/<config>.json (nano = Mistral Compact, luce = hoofd). ST_ENV = extra omgevingsvariabelen. 4 GiB RAM vrijhouden i.v.m. de noodstop.
+    R=/mnt/nvme/strata-0239; X=$R/xdg
+    ( cd /tmp && exec env XDG_CONFIG_HOME=$X/config XDG_STATE_HOME=$X/state XDG_DATA_HOME=$X/data XDG_CACHE_HOME=$X/cache STRATA_UPDATE_CHECK=0 \
+        STRATA_RAM_KEEP_GIB=${ST_KEEP:-4} CUDA_DEVICE_ORDER=PCI_BUS_ID ${ST_ENV:-} "$R/${ST_CTL:-control}/bin/strata" serve --profile "${V44_PROF:-$HIER/../llama-swap/v44}/$C.json" \
+        --host 127.0.0.1 --port $P --parallel ${ST_NP:-1} ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  qf-iq4xs|qf-luce)   # v45 (24-12, akkoord eigenaar "Ja ga"): chenwainuo/qwen4_fast d0e0fcf, alleen de 3060, 64k INT8-KV, DFlash2, PLE van schijf,
+    # 3 CPU-draden zoals hoofd, één verzoek tegelijk. iq4xs = hun UD-IQ4_XS (gewone Qwen4); luce = onze Luce UD-Q4_K_XL-trunk rechtstreeks als GGUF.
+    QF=/mnt/nvme/src/qwen4-fast; QM=$M/qwen4-fast; T=$QM/ud_iq4_xs/qwen4_ud_iq4xs.q4iq
+    [[ $C == qf-luce ]] && T=$M/luceqwen4-fast/LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf
+    QE="$QF/qwen4_fast_iq --model $T --ple-gguf $QM/iq3_xxs/Qwen4-35B-A3B-ngram-IQ4_NL.gguf --dflash $QM/iq3_xxs/dflash2_q4.q4iq --max-seq 65536 --kv int8 --serve-stdin --allow-sampling --ple-io direct --expert-profile $QF/profiles/expert_profile_q4ep.bin --prefix-cache-slots 4"
+    ( cd /tmp && exec env QWEN4_CPU_THREADS=3 CUDA_VISIBLE_DEVICES=0 $QF/.venv/bin/python -u $QF/tools/serve.py \
+        --host 127.0.0.1 --port $P --tokenizer $QM/tokenizer-compat --track ud_iq4_xs --reasoning-effort xhigh --engine-cmd "$QE" ) > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  lcpp-cyber|lcpp-swiftcyber)   # v47 (24-12, akkoord eigenaar "ja test het swift cyber"): opvolger Heretic, zelfde route als lcpp-unsloth.
+    # cyber = gewone Qwen4 UD-Q4_K_XL + Cyber-LoRA (74 MB); swiftcyber = Swift-Heretic-Cyber-mix UD-Q4_K_XL met eigen PLE-deel.
+    if [[ $C == lcpp-cyber ]]; then MX=(-m $M/qwen4-unsloth-xl/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --ple $PLE --lora $M/qwen4-cyber-lora/Qwen4-35B-A3B-Cyber-LoRA.gguf)
+    else MX=(-m $M/swift-cyber/Swift-Qwen4-35B-A3B-Heretic-Cyber-UD-Q4_K_XL-Multilingual-Fix-00001-of-00002.gguf); fi
+    $LS "${MX[@]}" ${L/-ub 1024/-ub ${LC_UB:-1024}} -ctk f16 -ctv f16 --parallel 1 --spec-draft-n-max 1 -ts ${LC_TS:-0.45,0.55} > "$UIT/serve.log" 2>&1 & SPID=$! ;;
+  nano-gsq)   # v48 (24-12, akkoord eigenaar "voer de snelheid test uit"): Mistral 5 Nano GSQ-RCO IQ3_XXS (ISTA-DASLab, 37 GB) over beide kaarten, rest in RAM.
+    # Maker/Mistral: temp 1.0, top_p 1.0, min_p 0.005, top_k 0. NG_BUILD (map), NG_UB, NG_FITT (vrije MiB per kaart), NG_N (MTP-diepte, leeg = uit).
+    NG=$M/mistral5-nano-gsq; SP=(); [[ -n ${NG_N:-} ]] && SP=(-md $NG/mtp-NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf -ngld 99 --spec-type draft-mtp --spec-draft-n-max $NG_N)
+    ${NG_BUILD:-/mnt/nvme/llama-nano}/build/bin/llama-server -m $NG/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-IQ3_XXS.gguf --host 127.0.0.1 --port $P --no-slots \
+      -fa on -ctk q8_0 -ctv q8_0 -c 32768 --parallel 1 --cache-ram 0 -b 4096 -ub ${NG_UB:-4096} -lm none -fitt ${NG_FITT:-1024} --jinja \
+      --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.005 "${SP[@]}" > "$UIT/serve.log" 2>&1 & SPID=$! ;;
   *) echo "onbekende config $C"; exit 2 ;;
 esac
 
@@ -229,10 +253,12 @@ rg -i "offload|model buffer|CUDA0|CUDA1|error|engine|route" "$UIT/serve.log" 2>/
 
 echo ">> $(date +%H:%M) snelheid koud (opwarmen)"
 mkdir -p "$UIT/koud"; timeout 1500 python3 -u -I "$HIER/strata-snelheid-v16.py" $P $C-koud "$UIT/koud" 2>&1 | tail -n 1 | sed 's/^/   /'
+curl -sf 127.0.0.1:$P/v1/models >/dev/null 2>&1 || { echo "   SERVER OMGEVALLEN"; grep -iE "out of memory|CUDA error" "$UIT/serve.log" | tail -2 | cut -c1-160; exit 3; }
 echo ">> $(date +%H:%M) snelheid warm"
 timeout 1500 python3 -u -I "$HIER/strata-snelheid-v16.py" $P $C "$UIT" 2>&1 | tail -n 6
 echo "   na snelheid: $(temp)"
 MODEL=$C timeout 900 python3 -u -I "$HIER/prefill-meten.py" $P $C 2>&1 | tail -n 1 | sed 's/^/   /'
+[[ -n ${AGENT:-} ]] && { echo ">> $(date +%H:%M) groeiend gesprek"; timeout 1800 python3 -u -I "$HIER/prefill-agent.py" $P $C "$UIT/agent.json" 2>&1 | tail -n 1 | sed "s/^/   /"; }
 [[ $MODUS == zwaar && -z ${GEEN_NLLEK:-} ]] && { echo ">> $(date +%H:%M) NL-lektest"; timeout 1800 python3 -u -I "$HIER/nl-lek-testen.py" $P $C "$UIT" 2>&1 | tail -n 1 | sed "s/^/   /"; }
 rg -o "draft acceptance rate = [0-9.]+|drafts accepted [0-9]+ of [0-9]+" "$UIT/serve.log" ~/.local/state/strata/*.log 2>/dev/null | tail -3 | sed 's/^/   | /'
 if [[ -n "$MODUS" ]]; then
@@ -242,6 +268,7 @@ if [[ -n "$MODUS" ]]; then
   rg "ZWAAR|per taak" "$UIT/zwaar.txt"
   awk -F'[(s,]' '/GOED|FOUT/{n++; t+=$2} END{if(n) printf "   gem. %.1f s per taak (%d taken)\n", t/n, n}' "$UIT/zwaar.txt"
 fi
+[[ -n ${RE:-} ]] && { echo ">> $(date +%H:%M) RE-test"; MODEL=$C timeout 3600 python3 -u -I "$HIER/re-testen.py" $P $C "$UIT" 3 > "$UIT/re.txt" 2>&1; tail -n 1 "$UIT/re.txt" | sed 's/^/   /'; }
 echo "   max temp: $(sort -t' ' -k3 "$UIT/temp.log" | tail -1)"
 [[ -s "$UIT/noodstop.log" ]] && cat "$UIT/noodstop.log"
 dmesg 2>/dev/null | rg -i "xid|oom" | tail -3

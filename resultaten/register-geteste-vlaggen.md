@@ -61,3 +61,11 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 | 21-12 | Unsloth MTP-update (07-12) | al in onze UD-Q4_K_XL (sha256 gelijk aan Hub) | al live |
 | 21-12 | LuceQwen4-35B-Fast vs unsloth, llama.cpp duo, 21 taken | 18 vs 19/21, tokens −51 %, tok/s gelijk | kandidaat |
 | 21-12 | LuceQwen4-35B-Fast op hoofd-route (JB-fork + MTP), 63 taken | 54 vs 55/63 GELIJK, tokens −43 %, tijd/taak −5,4 s (BI [−8,2; −2,6]), NL-lek 37,6 vs 33,3 | kandidaat (niet live) |
+| 21-12 | Mistral 5 Nano Q3_K (45,7 GB), llama.cpp over beide kaarten | 28,7/28,3/26,9, inlezen 247; zwaar 46/49 (afgebroken), 32 s/taak, NL-lek 13,9 | slim maar 3–4× trager; niet live |
+| 23-12 | v44 Mistral: MTP n1/n2/n3, moe-cache, `-b/-ub 4096 -lm none` | n1 27/27/32; n2 en n3 trager op tekst; ub 4096 zonder mmap inlezen 247 → 466 | alleen ub 4096 nuttig |
+| 23-12 | v44 Mistral op Strata 0.2.39, alleen 3060 | ±42 met 6 CPU-draden, noodstop CPU 99–100 °C | pas opnieuw na koeling |
+| 23-12 | v44 hoofd: Strata 0.2.37 op 96k | 75,5/71,1/114,7, 20k inlezen 1556 vs 2046 | JB-fork blijft |
+| 24-12 | v45 qwen4_fast (UD-IQ4_XS + DFlash2) vs hoofd | 79,6/79,4/173,4; 52 vs 56/63 GELIJK; +1,0 s/taak; cache 1,2 vs 0,1 s | hoofd blijft |
+| 24-12 | v47 Cyber-LoRA op Qwen4 UD-Q4_K_XL, llama.cpp duo | 43/41/53, 55/63, 24,2 s/taak, RE 26/30 (hoofd ook 26/30, 15 tegen 59 s) | afgevallen |
+| 24-12 | v47 Swift-Cyber UD-Q4_K_XL, llama.cpp duo | 62/59/76, 27/33 bij stop, NL-lek 30,0 | gestopt door eigenaar |
+| 24-12 | v48 Mistral GSQ-RCO IQ3_XXS (37 GB), vijf standen | beste tekst 29,0/28,9/27,5 (ub 2048, `-fitt 400`); beste code 29,8 met MTP n1; inlezen 381–499 | niet sneller dan Q3_K; afgewezen op snelheid |

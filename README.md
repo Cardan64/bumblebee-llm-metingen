@@ -21,7 +21,7 @@ Reports are in Dutch; this README summarises them in English.
 - **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-lek-testen.py`).
 - Safety stop during tests: 3060 > 88 °C, P100 > 86 °C, CPU > 98 °C or free RAM < 2 GiB.
 
-## Current setup (18 Dec 2026, after v38)
+## Setup on 18 Dec 2026 (after v38; main model replaced on 21 Dec, see below)
 
 | Role | Engine / model | Settings | short / long / code / 2× tok/s | Quality |
 |---|---|---|---|---|
@@ -31,6 +31,21 @@ Reports are in Dutch; this README summarises them in English.
 | helper (P100) | llama.cpp sm_60 FP32 build + Qwen4 Ora 3.5 bpw + multilingual LoRA + MTP + vision | 32k, KV q8 | ~44 / 42 / 54 | 53–55/63 |
 
 Free RAM with main + helper loaded: ~7 GiB idle, 5.0 GiB minimum with two ~80k prompts at once.
+
+**What we tested on 21–24 Dec (v44–v48, report `rapporten/rapport-v44-v48-mistral-qwen-varianten-2026-12-24.md`):** the main model
+is now LuceQwen4-35B-Fast on the JetBrains fork (96k). Nothing below replaced it.
+
+| Candidate | short / long / code tok/s | prefill 10k | quality | s/task |
+|---|---|---|---|---|
+| **LuceQwen4-35B-Fast (main, 3060)** | 85 / 78 / 116 | 2020 | 56/63 | 6.0 |
+| qwen4_fast, UD-IQ4_XS + DFlash2 (3060) | 80 / 79 / **173** | 1789 | 52/63 (paired equal) | 6.9 |
+| Qwen4 + Cyber-LoRA (llama.cpp, both cards) | 43 / 41 / 53 | 568 | 55/63 | 24.2 |
+| Mistral 5 Nano 95B Q3_K, 45.7 GB (both cards + RAM) | 29 / 28 / 27 | 247 | 46/49 (cut short) | 32.0 |
+| Mistral 5 Nano GSQ-RCO IQ3_XXS, 37 GB | 29 / 29 / 28 | 405 | not measured | – |
+
+- A smaller Mistral quant was **not** faster with part of the experts in RAM; it only left more RAM free.
+- `-b 4096 -ub 4096 -lm none` raised Mistral prefill by 85 % (252 → 466 tok/s). MTP helped code only.
+- A cyber-tuned LoRA tied with the main model on our small reverse-engineering set (26/30 each) at about 4× the time (`scripts/re-testen.py`).
 
 **What changed on 21 Dec (v42–v43, report `rapporten/rapport-v42-v43-luce-mtp-2026-12-21.md`):**
 
@@ -108,7 +123,7 @@ quality was judged by eye.
 
 ## Contents
 
-- `rapporten/` — full reports v25–v43 and video (Dutch)
+- `rapporten/` — full reports v25–v48 and video (Dutch)
 - `video/` — ComfyUI setup and scripts for local video
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome
 - `scripts/` — the test harness (bash + Python, OpenAI-compatible endpoint) and the paired comparison tool
