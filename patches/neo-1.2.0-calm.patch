@@ -1,0 +1,14 @@
+--- a/engine/src/model.cu
++++ b/engine/src/model.cu
+@@ -408,6 +408,11 @@
+     if (dp.major != 6)
+         throw std::runtime_error(fmt("%s is not a Tesla P100: the engine is built for that card only (sm_60)", dp.name));
+     const cudaError_t se = cudaSetDevice(opt.device);
++    // NEO_CALM=1: let the CPU sleep instead of spinning while it waits for the card (cooler CPU, up to 8 % slower)
++    if (se == cudaSuccess && getenv("NEO_CALM") && *getenv("NEO_CALM") == '1') {
++        const cudaError_t fe = cudaSetDeviceFlags(cudaDeviceScheduleBlockingSync);
++        fprintf(stderr, "NEO_CALM: blocking sync %s\n", fe == cudaSuccess ? "on" : cudaGetErrorString(fe));
++    }
+     cudaError_t xe = cudaSuccess;
+     if (se != cudaSuccess || (xe = cudaStreamCreateWithFlags(&im->st, cudaStreamNonBlocking)) != cudaSuccess)
+         throw std::runtime_error(fmt("cannot start CUDA on %s: %s (is another program filling the card?)", dp.name,

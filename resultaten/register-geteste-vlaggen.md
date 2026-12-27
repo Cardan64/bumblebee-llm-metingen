@@ -69,3 +69,16 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 | 24-12 | v47 Cyber-LoRA op Qwen4 UD-Q4_K_XL, llama.cpp duo | 43/41/53, 55/63, 24,2 s/taak, RE 26/30 (hoofd ook 26/30, 15 tegen 59 s) | afgevallen |
 | 24-12 | v47 Swift-Cyber UD-Q4_K_XL, llama.cpp duo | 62/59/76, 27/33 bij stop, NL-lek 30,0 | gestopt door eigenaar |
 | 24-12 | v48 Mistral GSQ-RCO IQ3_XXS (37 GB), vijf standen | beste tekst 29,0/28,9/27,5 (ub 2048, `-fitt 400`); beste code 29,8 met MTP n1; inlezen 381–499 | niet sneller dan Q3_K; afgewezen op snelheid |
+| 25-12 | v49 qwen4_fast GSQ-RCO IQ3_XXS vs Luce, 3060 | 92/92/190 vs 84/79/116; 56 vs 56/63 GELIJK; 6,2 vs 6,0 s/taak | Luce blijft |
+| 25-12 | v51 Muse Glimmer 30B IQ3_XXS + DFlash-2, P100 | 8,5/8,3/22, inlezen 125 | te traag |
+| 25-12 | v53 Neo 1.0.0 (Swift IQ3_XXS) low/high/xhigh, P100 | 85/86/116, inlezen 1036; 53/63 in alle standen; 7,5/10,5/10,8 s | LIVE op low |
+| 25-12 | v54 NariQ 2,51 bpw, straf 1,05 / 1,0 | 112/103/217; 46 / 52 van 63 | afgevallen |
+| 25-12 | v56 D8H IQ3_S, zes standen | ±72 tekst, 86–109 code; 52/63; 15,9 s/taak | afgevallen (NVMe + x4) |
+| 25-12 | v58 hoofd 3/4/5 CPU-kernen | 79/74/112 · 85/75/116 · 83/77/119; 4 en 5 tot 96–97 °C | 3 blijft |
+| 25-12 | v59 Neo CUDA 12.9.1 vs 12.6 | verschil < 1 % | gelijk; 12.9 in gebruik |
+| 25-12 | v59 denkstanden Luce none/low/xhigh | 43 / 50 / 51 van 63 | none niet gebruiken |
+| 25-12 | v60 Mistral 5 Nano IQ2_S, Strata 0.2.42, 3060 | 37/41/39 zonder, 24/26/22 met speculeren; noodstop CPU | geparkeerd |
+| 25-12 | v61/v63 gesprekscache | Neo vergeet na 4 andere gesprekken, Luce niet (hertest) | instellingen blijven |
+| 27-12 | v64 NVIDIA Dory 2.0 4B, P100, 2 / 4 rondes | 36/35/37 · 24/25/24; NL-lek 57,7 / 76,7 | afgevallen |
+| 27-12 | v65 Neo 1.2.0 + slapend wachten + NL-lijst | nl/en/code/bewerken 88/96/119/242 (1.0: 86/89/113/185); kwaliteit GELIJK; CPU −11 °C | LIVE |
+| 27-12 | v65 NL-drafterlijst op Luce | +2 % | niet ingevoerd |

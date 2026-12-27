@@ -21,6 +21,27 @@ Reports are in Dutch; this README summarises them in English.
 - **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-lek-testen.py`).
 - Safety stop during tests: 3060 > 88 °C, P100 > 86 °C, CPU > 98 °C or free RAM < 2 GiB.
 
+## Current setup (27 Dec 2026)
+
+| Role | Engine / model | tok/s | Quality |
+|---|---|---|---|
+| main (RTX 3060) | JetBrains Strata fork + LuceQwen4-35B-Fast UD-Q4_K_XL + MTP, 96k | 84 / 79 / 116 (short/long/code) | 56/63 |
+| helper (Tesla P100) | **Project Neo 1.2.0** + Swift-Qwen4 35B IQ3_XXS, 64k, effort low, vision | 88 / 96 / 119 / 242 (Dutch/English/code/editing) | 52/63 |
+
+**What we tested on 25–27 Dec (v49–v65, report `rapporten/rapport-v49-v65-p100-neo-2026-12-27.md`):**
+
+- **Neo on one P100** is about 2× faster than our llama.cpp helper (short/long/code 85/86/116 vs 46/45/57 tok/s for Neo 1.0.0), reads
+  prompts 2× faster (1036 vs 468 tok/s) and finishes a task in 7.5 s instead of 25.1 s. No quality difference shown
+  (53 vs 54/63, paired 95 % CI [−14.7, 11.6]).
+- **Neo 1.2.0 vs 1.0.0:** 92/102/129/235 vs 86/89/113/185 tok/s (Dutch/English/code/editing), quality paired equal.
+- **Cooler CPU:** Neo busy-waits on the card, which keeps one core at 100 %. One CUDA call (blocking sync,
+  `patches/neo-1.2.0-calm.patch`, `NEO_CALM=1`) made our CPU about 10 °C cooler for up to 8 % less speed.
+- **Dutch draft vocabulary:** missing tokens fell from 11.2 % to 1.7 %, but speed rose only 1–3 %.
+- **CUDA 12.9 vs 12.6 on a P100:** no difference (< 1 %).
+- **Rejected:** NariQ (217 tok/s on code but 46/63 with the maker's settings, 52/63 without repetition penalty), D8H (limited by our NVMe
+  and PCIe x4), Muse Glimmer 30B (8.5 tok/s), NVIDIA Dory 2.0 4B (24–36 tok/s), Mistral 5 Nano on the 3060 alone (37–41 tok/s, CPU too hot).
+- **qwen4_fast with a 3-bit file on the 3060:** 92/92/190 tok/s, same quality and time per task as Luce: the extra speed went into extra thinking.
+
 ## Setup on 18 Dec 2026 (after v38; main model replaced on 21 Dec, see below)
 
 | Role | Engine / model | Settings | short / long / code / 2× tok/s | Quality |
@@ -123,7 +144,8 @@ quality was judged by eye.
 
 ## Contents
 
-- `rapporten/` — full reports v25–v48 and video (Dutch)
+- `rapporten/` — full reports v25–v65 and video (Dutch)
+- `patches/` — small engine patch (CPU sleeps while waiting for the P100)
 - `video/` — ComfyUI setup and scripts for local video
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome
 - `scripts/` — the test harness (bash + Python, OpenAI-compatible endpoint) and the paired comparison tool
