@@ -21,12 +21,27 @@ Reports are in Dutch; this README summarises them in English.
 - **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-lek-testen.py`).
 - Safety stop during tests: 3060 > 88 °C, P100 > 86 °C, CPU > 98 °C or free RAM < 2 GiB.
 
-## Current setup (27 Dec 2026)
+## Current setup (29 Dec 2026)
 
 | Role | Engine / model | tok/s | Quality |
 |---|---|---|---|
 | main (RTX 3060) | JetBrains Strata fork + LuceQwen4-35B-Fast UD-Q4_K_XL + MTP, 96k | 84 / 79 / 116 (short/long/code) | 56/63 |
+| hard code, on request (RTX 3060, swaps with main) | **HDLab Lightning 0.92.2** + Muse Glimmer 1.5 30B FITQ t3 + DFlash2 drafter, 58k | 26 / 183 (Dutch/code) | 62 and 61/63 |
 | helper (Tesla P100) | **Project Neo 1.2.0** + Swift-Qwen4 35B IQ3_XXS, 64k, effort low, vision | 88 / 96 / 119 / 242 (Dutch/English/code/editing) | 52/63 |
+
+**What we tested on 29 Dec (v69–v70, report `rapporten/rapport-v69-v70-muse-relic-2026-12-29.md`), all on the RTX 3060:**
+
+| Setup | Dutch / code / 2× tok/s | prefill 10k | quality (126 tasks) | s/task | tokens/task |
+|---|---|---|---|---|---|
+| Luce on the JetBrains fork (main) | 79–84 / 116 / 90 | ~2000 | 109 | 7.8 | 612 |
+| **Muse Glimmer 30B, effort high** | 25–28 / 183 / 47–51 | ~1050 | **123** | 20.8 | 1395 |
+| Muse Glimmer 30B, effort low | same | same | 113 | 5.6 | 361 |
+| strata-relic 0.1.0 + Swift-Qwen4 IQ3_XXS | 88–99 / 200–203 / 88–89 | ~1650 | 114 | 7.1 | 1011 |
+
+- **Muse high is the smartest setup we measured on this card** (paired +11.1 pt vs main, 95 % CI [0.3, 22.0], so narrowly), but 2.7× slower per task.
+- **strata-relic** has the higher tok/s, yet uses 65 % more tokens, so time per task is not measurably better. Quality paired equal.
+- **Drafters are language-bound:** the same Muse drafter gives 183 vs 20 tok/s on code and almost nothing on Dutch (25–28 vs 23–24).
+- strata-relic's default CPU pool drove our CPU to 97–99 °C; `STRATA_POOL_CORES=1,2,3 STRATA_POOL_SPIN_US=0` kept it at or below 94 °C.
 
 **What we tested on 25–27 Dec (v49–v65, report `rapporten/rapport-v49-v65-p100-neo-2026-12-27.md`):**
 
@@ -144,7 +159,7 @@ quality was judged by eye.
 
 ## Contents
 
-- `rapporten/` — full reports v25–v65 and video (Dutch)
+- `rapporten/` — full reports v25–v70 and video (Dutch)
 - `patches/` — small engine patch (CPU sleeps while waiting for the P100)
 - `video/` — ComfyUI setup and scripts for local video
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome

@@ -82,3 +82,6 @@ Ruis: zwaar (63) schommelt ±4 tussen runs; 21 taken is te weinig voor kwaliteit
 | 27-12 | v64 NVIDIA Dory 2.0 4B, P100, 2 / 4 rondes | 36/35/37 · 24/25/24; NL-lek 57,7 / 76,7 | afgevallen |
 | 27-12 | v65 Neo 1.2.0 + slapend wachten + NL-lijst | nl/en/code/bewerken 88/96/119/242 (1.0: 86/89/113/185); kwaliteit GELIJK; CPU −11 °C | LIVE |
 | 27-12 | v65 NL-drafterlijst op Luce | +2 % | niet ingevoerd |
+| 29-12 | v69 Muse Glimmer 30B FITQ t3 + 5l-kor, HDLab Lightning 0.92.2, 3060 | nl/code 26/183; high 123/126 (20,8 s), low 113/126 (5,6 s) vs hoofd 109/126 (7,8 s) | LIVE als aparte keuze |
+| 29-12 | v69 Muse drafter 3l-kor / zonder | nl/code 26/137 · 24/20 | 5l-kor gekozen |
+| 29-12 | v70 strata-relic 0.1.0, Swift IQ3_XXS, 3 kernen zonder spin | 92–99/88–92/200–203; 114/126 GELIJK; 7,1 s, 1011 tokens per taak | niet live; opnieuw na koeling |
