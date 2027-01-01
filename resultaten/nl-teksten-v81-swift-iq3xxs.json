@@ -1,0 +1,265 @@
+[
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een korte, vriendelijke mail aan de buren dat we zaterdag een verjaardag vieren in de tuin.",
+  "antwoord": "**Onderwerp:** Verjaardagsfeestje in de tuin op zaterdag\n\nBeste buren,\n\nOp zaterdag [datum] vieren we hier een verjaardag in de tuin, vanaf ongeveer [tijd]. Het wordt een gezellig, rustig bootje met friends en familie, maar er kan natuurlijk wel wat lawaai van komen — daar willen jullie graag voor waarschuwen.\n\nMochten het te druk worden of wat onduidelijk zijn, laat het gerust even weten. Wij zorgen ervoor dat we om [eindtijd] weer naar binnen gaan.\n\nVeel plezier jullie verder en liefs,\n\n[Naam]\n[Adres]",
+  "einde": "stop",
+  "woorden": 81,
+  "engels": [],
+  "cjk": [],
+  "s": 5.3
+ },
+ {
+  "ronde": 1,
+  "vraag": "Leg in vijf zinnen uit hoe een warmtepomp werkt, voor iemand zonder technische kennis.",
+  "antwoord": "**Hoe een warmtepomp werkt, in vijf zinnen**\n\n1. Een warmtepomp maakt geen warmte, hij verplaatst warmte: hij \"pakt\" de warmte uit de buitenlucht (of de grond) en brengt die naar binnen in je huis.\n2. In de buitenunit zit een speciale stof die al heel licht is warm, dus die stof zuigt die warmte op, ook als het buiten vorst is.\n3. Een compressor perst die stof daarna samen, waardoor hij erg heet wordt — precies zoals een fietspomp heet wordt als je snel oppompt.\n4. Die hitte wordt afgegeven aan het water dat je radiatorcv en warm tapwater verwarmt; daarna koelt de stof weer af en begint het hele verhaal van voren af aan.\n5. Alleen de compressor en de ventilator gebruiken stroom, en omdat je warmte verplaatst in plaats van met elektriciteit te \"maken\", levert 1 deel stroom meestal 3 tot 4 delen warmte — daardoor is een warmtepomp zuiniger dan een gasboiler.",
+  "einde": "stop",
+  "woorden": 145,
+  "engels": [],
+  "cjk": [],
+  "s": 13.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Vat dit samen in drie zinnen: de gemeente gaat volgend jaar de straat opnieuw bestraten, de bomen blijven staan, parkeren kan tijdelijk op het plein.",
+  "antwoord": "De gemeente gaat volgend jaar de straat opnieuw bestraten. De bomen blijven staan en hoeven niet te worden verwijderd. During de werkzaamheden kan tijdelijk op het plein worden geparkeerd.\n\n**Nederlandse versie:**\nDe gemeente gaat volgend jaar de straat opnieuw bestraten. De bomen blijven staan en hoeven niet weg. During de werkzaamheden kan tijdelijk op het plein worden geparkeerd.\n\nKleine correctie — de juiste versie luidt:\n\nDe gemeente gaat volgend jaar de straat opnieuw bestraten. De bomen blijven staan. Tijdens de werkzaamheden kan tijdelijk op het plein worden geparkeerd.",
+  "einde": "stop",
+  "woorden": 87,
+  "engels": [],
+  "cjk": [],
+  "s": 4.0
+ },
+ {
+  "ronde": 1,
+  "vraag": "Geef drie tips om een thuisserver stil en koel te houden, in gewone taal.",
+  "antwoord": "**1. Kies rustige onderdelen van tevoren**\nKleine, snelle ventilatortjes zijn luid. Grote ventilatortjes die langzaam draaien koelen hetzelfde maar zijn veel stiller. Kies dus een kast en voeding met 120, 140 of 160 mm ventilatortjes, en ga voor een zuinig processor die niet actief gekoeld hoeft te worden (bijv. een low-power chip of een passieve koeler). Een SSD in plaats van oude draaischijf-hardeschijven scheelt ook geluid én warmte.\n\n**2. Laat de ventilatortjes alleen draaien wanneer het nodig is**\nStel in je BIOS (of met software als fancontrol) een temperatuurgecurve in: toerental laag bij rust, alleen omhoog als het echt warm wordt. Veel systemen draaien standaard veel te snel. Zet er daarnaast trillen dempers (rubberen ophanging) tussen het ventilatortje en de kast, want die overdragen het geluid naar de meubels.\n\n**3. Zorg voor een frisse plek en houd alles schoon**\nZet de server niet in een dichtkastje achter een tv, maar op een open, koel plekje met ruimte rondom (minstens een paar centimeter aan de in- en uitlaten). Leg er geen dozen of kabelbollen voor de ventilatortjes. En maak elk halfjaar de stoffilters en het stof in de koelers schoon — een laagje stof is meteen een paar graden en veel meer geluid.\n\nBonus: als je het echt stil wil hebben, zet de server in een andere ruimte (kelder, bijkeuken, garage) en regelen via netwerk. Dan hoort hij niet thuis in de woonkamer.",
+  "einde": "stop",
+  "woorden": 227,
+  "engels": [],
+  "cjk": [],
+  "s": 12.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een kort verhaaltje van zes zinnen over een kat die verdwaalt op de markt.",
+  "antwoord": "**Miso en de markt**\n\nOp een zaterdagochtend sloop Miso, de ginkat, nieuwsgierig tussen de bloemenstalletjes van de markt door. Hij rook verse vis, kruiden en nog warm brood, en voordat hij het wist was hij al ver verwijderd van zijn voordeur. Hij liep verder, tussen kratten en tooggetjes in, tot de markt leegliep en de verkopers hun waar opruimden. Toen de schemering viel zag hij geen huis meer, alleen vreemde lantaarnpalen en ruisende plastic zakken. Een oude vrouw die zijn strepen kende, riep hem bij zijn naam en deelde zijn broodje met hem. De volgende dag bleef hij bij de voordeur wachten, maar het hekje van de markt naderde hij niet meer.",
+  "einde": "stop",
+  "woorden": 112,
+  "engels": [],
+  "cjk": [],
+  "s": 9.4
+ },
+ {
+  "ronde": 1,
+  "vraag": "Wat is het verschil tussen een back-up en een kopie? Antwoord in vier zinnen.",
+  "antwoord": "Een back-up is een kopie die expliciet voor herstel wordt gemaakt na dataverlies, terwijl een gewone kopie vooral voor gemak dient (werken op een andere locatie, delen, snel dupliceren). Een back-up staat los van het origineel — bij voorkeur op een andere schijf, locatie of in de cloud volgens de 3-2-1-regel — terwijl een kopie vaak op dezelfde schijf of hetzelfde systeem terechtkomt, waardoor ransomware of een defect beide kan vernietigen. Een back-up is versiegebonden en write-once of immutable, zodat je kunt terugkeren naar een eerder moment; een kopie spiegelt meestal alleen de huidige staat en propagateert wijzigingen. Tot slot moet een back-up periodiek getest worden op restoreerbaarheid en volgens een retentiebeheer worden beheerd; voor een kopie gelden dergelijke eisen niet, en dus is herstel ervan niet gegarandeerd.",
+  "einde": "stop",
+  "woorden": 131,
+  "engels": [],
+  "cjk": [],
+  "s": 11.0
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een beleefde klacht aan een webwinkel over een pakket dat te laat kwam.",
+  "antwoord": "**Onderwerp: Klacht over te late levering – bestelling nr. [bestelnummer]**\n\nGeachte heer/mevrouw,\n\nOp [datum bestelling] heb ik bij u besteld: [omschrijving product(en), bestelnummer [nummer]]. De verwachte leverdatum was [datum], zoals te lezen was op de orderbevestiging en op uw website. Het pakket is pas op [werkelijke datum] bij mij bezorgd, dus [aantal] dagen te laat.\n\nIk heb hier inderdaad niet direct van geschreven, maar het had gevolgen voor mij: [bijvoorbeeld: het artikel was bedoeld voor een verjaardag op [datum] / ik ben erdoor uit mijn planning geraakt].\n\nIk begrijp dat er bij een webwinkel wel eens iets mis kan gaan en leg de vertraging niet aan uw medewerkers in de schoenen. Ik vind het echter wel belangrijk dat hier iets mee gebeurt, zodat het in de toekomst niet opnieuw voorkomt.\n\nMijn verzoek: [kies wat van toepassing is]\n- vergoeding van de gemaakte verzendkosten van €[bedrag], of\n- een tegemoetkoming in de vorm van [bedrag / kortingscode / creditnota].\n\nU kunt mij bereiken op [e-mailadres] of [telefoonnummer]. Ik hoor graag binnen [bijv. 14] dagen van u hoe u hierop terugkomt.\n\nBij voorbaat dank voor uw aandacht.\n\nMet vriendelijke groet,\n\n[Naam]\n[Adres]\n[Postcode en woonplaats]\n[Datum]\n\n---\n\n**Aanvullende tips**\n- Voeg een kopie van de orderbevestiging en, indien beschikbaar, de track-and-tracegegevens bij.\n- Blijft het antwoord uit? Stuur een herinnering en, bij een aankoop in Nederland, een stap naar het Geschilpanel (geschilpanel.nl) of Kifid bij een finance-gerelateerde dienstverlener.\n- Wil je een kortere versie voor een contactformulier? Dan kun je de tweede alinea weglaten en de vraag direct in de eerste alinea plaatsen.",
+  "einde": "stop",
+  "woorden": 257,
+  "engels": [
+   "and"
+  ],
+  "cjk": [],
+  "s": 13.1
+ },
+ {
+  "ronde": 1,
+  "vraag": "Leg uit wat een router doet, alsof je het aan een kind van tien vertelt.",
+  "antwoord": "## Een router is een soort postkantoor voor je huis\n\nStel je voor dat je een bericht schrijft en op de envelop een postzegel plakt. De postbode moet precies weten welke straat hij op moet, otherwise komt het briefje nooit aan.\n\nEen router doet hetzelfde, maar dan met **informatie** in plaats van met brieven.\n\n**Hij is de verkeersregelaar**\n\nJe tablet wil een video van een kat die een baliek optilt. Je tablet roept dat naar de router: \"Ik wil die video!\" De router kijkt waar die video vandaan moet komen, stuurt het verzoek over de lijn naar buiten — via de kabel van je internetprovider — en vangt de video op zodra hij terugkomt. Hij bezorgt hem aan de juiste plek: jouw tablet, niet aan je vader die toevallig in dezelfde kamer zit.\n\nZonder router zou alles door elkaar gaan rumoeren, zoals als de hele klas tegelijk door een deuropening wil.\n\n**Hij maakt verbinding tussen twee werelden**\n\nJe internetprovider bringingt internet binnen via een kabel. De router is de persoon die dat internet \"binnenlaat het huis\" en het verdeelt over al je apparaten. Hij is dus een soort tolk en deurhouder tegelijk.\n\n**Het wifi-deel**\n\nWat je \"wifi\" noemt, is eigenlijk een draadloze deuropening. De router zendt onzichtbare golftjes uit, zoals een klein radio-tuintje in je huis. Je telefoon hoort die golftjes en zegt dan: \"Mag ik naar binnen?\" De router kijkt even of je bij het juiste wachtwoord bent, en dan mag je binnen.\n\nDaarom heb je een wachtwoord nodig: het is de sleutel bij die deur. Zonder wachtwoord zou ook de buren hun spelletjes op jouw router kunnen blijven streamen en zou je internet heel traag worden.\n\n**Hoe herken je hem?**\n\nKijk naar het kleine doosje met antennes, meestal bij de modem in je huis. Als er lampjes op branden en er prikt een kabel in, dan is hij hoogstwaarschijnlijk op zoek naar wat hij moet bezorgen.\n\n**Kort samengevat:** een router is de bezorger, verkeersregelaar en deurhouder van je huis. Hij zorgt dat elke video, elk bericht en elk spelletje op de juiste plek terechtkomt — en dat jij mag bepalen wie er bij jou naar binnen mag.",
+  "einde": "stop",
+  "woorden": 357,
+  "engels": [],
+  "cjk": [],
+  "s": 14.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Maak een boodschappenlijst voor een vegetarische lasagne met korte uitleg per ingrediënt.",
+  "antwoord": "# Boodschappenlijst vegetarische lasagne\n\nVoor 4–6 personen (ovenform ~20 × 30 cm).\n\n## Bij de pasta\n| Ingredient | Waarom |\n|---|---|\n| 500 g lasagnebladen (of \"no-boil\"-bladen) | De lagen van de lasagne. No-boil hoeven niet voor te koken: ze nemen vocht uit de saus. |\n| 1 bos verse basilicum (of gedroogde) | Brengt verse, frisse toon bovenin de romige saus. |\n\n## Groenteafdeling (vulling)\n| Ingredient | Waarom |\n|---|---|\n| 2 courgettes | Vleesvervanger door hun sappige textuur; nemen saus op. |\n| 1 aubergine | Gives een \"vleesachtig\", umami-achtig karakter. |\n| 300 g kastanjechampignons | De mosterd-umami-bron; zorgt voor diepte in plaats van gehakt. |\n| 2 rode paprika's | Zoetheid en kleur. |\n| 1 ui + 3 teentjes knoflook | De basis van elke saus: sautéer ze als smaakmaker. |\n| 300 g spinaci (vers of bevroren) | Voegt mineralen en een donkere laag toe. |\n| 250 g kersetomaten | Barsten in de oven en geven geconcentreerde zoetheid. |\n| 1 winterpeen (optioneel) | Geraspt door de tomatensaus: naturaliseert de zuurte. |\n\n## Passages / zuivel\n| Ingredient | Waarom |\n|---|---|\n| 1 liter passatta | De basis van de tomatensaus; glad en mild. |\n| 2 el tomatenpuree | Versterkt de tomatsmaak en maakt de saus dikker. |\n| 500 g ricotta (of cottage cheese) | De romige, lichte laag tussen de bladen. |\n| 250 g geraspte belegen kaas of mozzarella | Smelt en vormt de goudbruine korst. |\n| 100 g Parmezaan (vegetarische variant) | Zout-umami-toplaag. Let op: veel Parmezaan gebruikt dierlijk stremsel. |\n| 250 ml melk | Voor de bechamelsaus. |\n| 50 g roomboter + 50 g bloem | Together = bechamel: binds de melk tot een witte saus. |\n| 125 g paneermeel (optioneel) | Over de bovenkant voor een knapperige korst. |\n\n## Kruiden & basis\n| Ingredient | Waarom |\n|---|---|\n| Olijfolie | Bakken van de groenten; houdt ze glutenvrij/vleesvrij. |\n| Zout & zwarte peper | Fundamental seasoning in elke stap. |\n| Gedroogde oregano of Italiaanse kruiden | Geeft de \"pizza-/trattoria-smaak\". |\n| 1 tl chilivlokken (optioneel) | Warmte doorsnijdt de rijkdom van de kaas. |\n| 1 el sojasaus of worcestersaus (vegetarisch) | verborgen umami-boost voor de groentevulling. |\n| 500 ml groentebouillon (optioneel) | Maakt de saus sappiger; vegetarisch bouillonblokje kiezen. |\n| Snufmuskaat | Classic in bechamel; warmte tegen de melk. |\n\n---\n\n### Tips\n- **Zout de aubergine/courgette** 30 min zout, dan indrukken: weniger water, meer smaak.\n- **Bak de groenten apart** in plaats van alles tegelijk; ze krijgen dan een echte bruine rand in plaats van stoom.\n- **Laat de lasagne 10–15 minuten rusten** na de oven; hij snijdt dan schoon.",
+  "einde": "stop",
+  "woorden": 335,
+  "engels": [],
+  "cjk": [],
+  "s": 23.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Beschrijf in vijf zinnen hoe je een fietsband plakt.",
+  "antwoord": "**Een lekke fietsband plakken in vijf stappen**\n\n1. Haal het wiel uit de frame, laat de band volledig leeglopen en trek de binnenband los; zoek het lek door de binnenband onder water te houden en de luchtbellen te volgen (of voel met de hand waar het lucht ontsnapt).\n2. Verwijder het voorwerp dat het lek veroorzaakte, schuur het gebied rond het gat licht op met schuurpapier en maak het droog en vetvrij, zodat de plaklaag goed hecht.\n3. Smeer de eerste laag lijm over het opgeruwde gebied (of leg een zelfklevende lap direct op de plek) en waaier de lijm eventueel uit tot ongeveer twee centimeter rondom het gat.\n4. Laat de lijm according to the instructions drogen — meestal een paar minuten tot volledig droog — en druk de plaklap daarna stevig een paar minuten aan om luchtbelletjes te vermijden.\n5. Blaas de binnenband lichtjes op, controleer met waterzeep of het lek stiller is, bring de band op de juiste spanning terug op de velg en hermonteer het wiel.",
+  "einde": "stop",
+  "woorden": 163,
+  "engels": [
+   "to",
+   "the"
+  ],
+  "cjk": [],
+  "s": 8.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een uitnodiging voor een vergadering van de vereniging van eigenaren, met agenda.",
+  "antwoord": "# Uitnodiging algemene vergadering VvE [naam van de vereniging]\n\n**Van:** Bestuur van de Vereniging van Eigenaren [naam]\n**Aan:** Alle eigenaren van [adres / complex]\n**Datum:** [datum van verzending]\n**Onderwerp:** Uitnodiging tot de [jaarlijkse / periodieke] algemene vergadering op [datum]\n\n---\n\nBeste eigenaar/bewoner,\n\nNamens het bestuur van de VvE [naam] nodig ik u hierbij uit voor de algemene vergadering, die plaatsvindt op:\n\n| | |\n|---|---|\n| **Datum** | [dag] [datum], aanvang [tijd], aanmelden vanaf [tijd] |\n| **Locatie** | [adres / vergaderruimte / bovenwoning unit nr.] |\n| **Optie** | Deelnemen in persoon óf via [videobel / Teams / telefoon] – [link/code] |\n| **Taal** | [Nederlands] |\n\nDe agenda is hieronder opgenomen en wordt eveneens meegestuurd bij [de servicekostenbrief / e-mail / briefbus]. Papers worden [meegestuurd / per e-mail toegezonden op [datum] / liggen klaar bij [plaats]].\n\n**Inbreng van agendaonderwerpen**\nEigenaren kunnen voorstellen voor agendaonderwerpen doorgeven aan [naam bestuurslid] via [e-mailadres] uiterlijk [datum], conform de statuten. Onderwerpen die te laat worden gemeld, worden – indien mogelijk – als punt van aandacht opgenomen.\n\n**Stemrecht en volmacht**\nElke unit heeft één stem. U kunt zelf aanwezig zijn of een volmacht verlenen aan een andere eigenaar; het volmachtformulier vindt u [bijlage/bijlage]. Meervlekkige eigenaren: let op, per persoon is maximaal [aantal] volmachten geldig.\n\n**Notulen**\nDe notulen van de vorige vergadering ([datum]) worden in deze vergadering vastgesteld en zijn te lezen via [link/plaats].\n\nMet vriendelijke groet,\n\n[Naam]\n[Functie, bv. voorzitter/secretaris] – VvE [naam]\n[Telefoon] | [E-mail]\n\n---\n\n## Agenda\n\n**1. Opening, ontvangst van leden en vaststelling van kworum** – [voorzitter] – 5 min.\nToelichting: de vergadering is (nog) niet quorum-voldoende; [indien van toepassing: indien dit na 30 minuten het geval is, wordt de vergadering without deadline voortgezet conform de statuten].\n\n**2. Mededeling van de winner van de vorige vergadering** – 5 min.\nVaststelling van de notulen van [datum]; correcties en aanvullingen.\n\n**3. Jaarrekening en kasoverzicht [jaar]** – [penningmeester] – 15 min.\nToelichting op de gerealiseerde inkomsten en uitgaven, het servicekostenoverzicht per unit, de reservepositie en de eventuele jaarrekeninglegging.\n\n**4. Vaststelling van de exploitatiebegroting [jaar] en de servicekostenper-unit** – [penningmeester] – 20 min.\nVoorstel: servicekosten van € [bedrag] per unit per maand; begroting reserve van € [bedrag]. Besluitvorming.\n\n**5. Stand van zaken onderhoud en (klein) onderhoudsprojecten** – [voorzitter/VVE-beheerder] – 15 min.\n- [BvA: bijv. reiniging van dakgoten en hemelwaterafvoeren]\n- [BvA: Schilderen van gevel / houtwerk]\n- [BvA: Oppassen van lift / installatiekeuring]\n- [BvA: Tuin- en gezamenlijke ruimteonderhoud]\n\n**6. Groot onderhoud – MEIP en reserve-opbouw** – [voorzitter] – 15 min.\nStand van zaken van het Meerjaren Onderhoudsplan; geplande uitvoering van [werk, bv. dakrenovatie] in [jaar]; adviseursrapport; besluit over [reservebehoefte / tijdpad].\n\n**7. Verzekeringen** – [adviseur/assurantie] – 10 min.\nLoopschade/claim [omschrijving], premieaanpassingen en dekking van opstal- en aansprakelijkheidsverzekering.\n\n**8. Vrijwarving van het bestuur** – 5 min.\nBesluitvorming over de jaarlijkse (ont)lading van de bestuursleden.\n\n**9. Mededelingen en voorstellen van leden (mededelingenpunt)** – 10 min.\n- [BvA: huisregels – bijv. afvalverwerking, fietsenstalling, dieren]\n- [BvA: geluidsoverlast / overlastklachten]\n- [BvA: parkeerplaatsen en opritgebruik]\n- [BvA: voorstel van eigenaar [naam] over [onderwerp]]\n\n**10. Mededelingen van het bestuur** – 5 min.\n[Conrecties/taxatie, wet- en regelgeving (bv. Wet allocatie nutsvoorzieningen, Modelregeling), beheerdersoverzicht, e.d.]\n\n**11. Rondvraag** – 10 min.\n\n**12. Sluiting** – 5 min.\n\n---\n\n### Tips vooraf (niet mee te sturen)\n\n- **Termijn:** controleer de convenings-/uitnodigingstermijn in uw statuten (vaak 10 dagen vooraf; bij some statuten kan anders). Stuur de agenda altijd mee, want zonder agenda gelden voorstellen van leden niet always.\n- **Kworum:** kijkt u in de statuten naar het quorum en naar wat er gebeurt als het quorum ontbreekt (vaak: without deadline, of een tweede vergadering).\n- **Bijlagen:** voeg jaarrekening, begroting, reservevenoorziening en volmachtformulier bij; dat bespaart veel discussie in de zaal.\n- **Besluiten:** noteer per agendapunt expliciet of het een *besluitvormend* of *informatief* punt betreft, en stem vooraf wie er stemt.\n- **Hybride:** regel vooraf de techniek en deelnamecode, en maak duidelijk hoe stemmen via video gebeurt.\n\nWil je dat ik dit aanpas voor een specifieke situatie (bijv. jaarvergadering met verkiezing van een nieuw bestuur, een extra vergadering over een geschil, of een korte versie voor e-mail/briefbus)? Dan pas ik de agenda en de toon aan.",
+  "einde": "stop",
+  "woorden": 610,
+  "engels": [
+   "some"
+  ],
+  "cjk": [],
+  "s": 43.9
+ },
+ {
+  "ronde": 1,
+  "vraag": "Wat zijn de voor- en nadelen van zonnepanelen op een plat dak? Antwoord in korte alinea's.",
+  "antwoord": "## Voordelen\n\n**Veel ruimte, weinig beperkingen.** Een plat dak offers een grote, vlakkeoppervlakte zonder dakkapellen, dakramen of nokken. Je kunt dus relatief uniform een groot aantal panelen plaatsen, wat vooral bij utiliteitsbouw en shed-daken een voordeel is.\n\n**Vrije keuz in hellingshoek.** Bij een schuin dak ben je afhankelijk van de directionering. Op een plat dak kies je zelf de hoek (meestal 10–30°), waarmee je de opbrengst kunt optimaliseren en de panelen kunt beschermen tegen wind.\n\n**Lage profielfiguur en weinig windbelasting.** De panelen liggen laag en hebben minder zeil-effect, waardoor ze visueel minder opvallen en de constructie minder belasting ondervindt.\n\n**Gemakkelijk te installeren en te onderhouden.** Ballast-systemen (op gewicht staand, zonder doorboring van het dak) zijn relatief snel te plaatsen en verminderen het risico op lekkage. Toegang voor schoonmaken en inspectie is eenvoudiger.\n\n**Flexibele uitbreiding.** Op een groot plat dak kun je later eenvoudig extra panelen toevoegen, bijvoorbeeld in combinatie met een groen dak.\n\n## Nadelen\n\n**Het dak moet in goede staat zijn.** Een plat dak heeft doorgaans een beperktere levensduur (20–30 jaar) dan panelen (25+ jaar). Als het dakvervanging nodig is, moet dat vóór installatie gebeuren. Ook moet de draagkracht worden gecontroleerd, zeker bij ballastsystemen.\n\n**Iets lagere opbrengst per m².** Een vlakke opstelling (10–30°) levert doorgaans 5–10% minder op dan een optimaal hellend dak (rond 35–40°), vooral in de wintermaanden. De winterwinst is wel lager, maar de zomeropbrengst kan relatief hoog zijn.\n\n**Meer vuil en minder zelfreinigend.** Door de lage hoek spoelt regen de panelen minder effectief schoon. Stof, bladeren, vogelpoep en algen kunnen sneller ophopen, wat periodiek schoonmaken noodzakelijk maakt.\n\n**Schaduw door dakmeubilair.** Parapets, airco-installaties, schoorstenen en dakraamen kunnen schaduwen werpen die de opbrengst flink reduceren. Dit vraagt om zorgvuldige opstelling en soms optimalisatie met omvormers op paneelniveau.\n\n**Dakafvoer en waterproblemen.** Het dak moet blijven drainen; ballast mag geen afvoeren blokkeren. Stilstaand water op een plat dak kan ook leiden tot algen- en mosvorming op de panelen.\n\n**Thermische belasting.** Panelen die dicht op het dak liggen kunnen oververratten, wat het rendement verlaagt. Goede ventilatie-afstand onder de panelen is daarom belangrijk.\n\n**Esthetiek en regels.** In sommige gemeenten of beschermde stadsgezichten kunnen panelen op een plat dak zichtbaar zijn vanaf de straat of bij buren, wat vergunningen of afscherming kan vragen.\n\n**Kortom:** een plat dak is gunstig als het dak jong en sterk genoeg is en je de vrijheid in hellingshoek wilt benutten. De belangrijkste nadelen zijn de licht lagere opbrengst per m², meer onderhoud aan schoonmaak en de noodzaak het dak in goede staat te houden.",
+  "einde": "stop",
+  "woorden": 413,
+  "engels": [],
+  "cjk": [],
+  "s": 30.7
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een korte, vriendelijke mail aan de buren dat we zaterdag een verjaardag vieren in de tuin.",
+  "antwoord": "**Onderwerp:** Verjaardagsfeestje in de tuin op zaterdag\n\nBeste buren,\n\nWij vieren zaterdag een verjaardag in de tuin, vanaf circa [tijd] tot [tijd]. Het wordt een gezellige middag met muziek en wat te drinken, dus als er wat geluid komt, weet je waar het vandaan komt.\n\nMocht je toevallig langslopen: een hapje en een drankje zijn helaas te kort bestreken om uit te delen, maar je bent van harte welkom om even binnenlopen. En als je liever even niets hoort, laat het gerust weten — dan houden we het wat stiller.\n\nBelangstelling? Stuur een berichtje of klop aan bij [deur/nummer].\n\nHartelijke groet,\n[Naam]\n[Adres]",
+  "einde": "stop",
+  "woorden": 103,
+  "engels": [],
+  "cjk": [],
+  "s": 5.5
+ },
+ {
+  "ronde": 2,
+  "vraag": "Leg in vijf zinnen uit hoe een warmtepomp werkt, voor iemand zonder technische kennis.",
+  "antwoord": "**Hoe een warmtepomp werkt, in vijf zinnen:**\n\n1. Een warmtepomp maakt zelf geen warmte, hij *verplaatst* warmte van buiten naar binnen in je huis.\n2. In de buitenlucht (of de grond) zit ook bij vorst nog warmte-energie, die een speciale vloeistof in de warmtepomp \"opzuigt\" en verdampend laat worden.\n3. Die gasachtige vloeistof wordt door een compressor samengeperst, waardoor hij heet wordt – vergelijkbaar met hoe een fietspomp heet wordt als je er hard mee pompt.\n4. Die warmte wordt afgegeven aan het water in je radiatoren of vloerverwarming, waarna de vloeistof weer opnieuw begint met warmte opnemen.\n5. Het resultaat: voor 1 deel stroom krijg je 3 tot 4 delen warmte, veel zuiniger dan een gasketel die warmte juist verbrandt.",
+  "einde": "stop",
+  "woorden": 113,
+  "engels": [],
+  "cjk": [],
+  "s": 11.4
+ },
+ {
+  "ronde": 2,
+  "vraag": "Vat dit samen in drie zinnen: de gemeente gaat volgend jaar de straat opnieuw bestraten, de bomen blijven staan, parkeren kan tijdelijk op het plein.",
+  "antwoord": "Volgend jaar laat de gemeente de straat opnieuw bestraten. De bomen blijven tijdens de werkzaamheden staan. During de werken kan tijdelijk op het plein worden geparkeerd.\n\nKleine correctie van de derde zin: \"Tijdens de werken kan tijdelijk op het plein worden geparkeerd.\"",
+  "einde": "stop",
+  "woorden": 42,
+  "engels": [],
+  "cjk": [],
+  "s": 4.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Geef drie tips om een thuisserver stil en koel te houden, in gewone taal.",
+  "antwoord": "**1. Kies grote, langzaam draaiende ventilatoren**\nKleine ventielen (zoals 40 of 60 mm) moeten heel snel draaien om genoeg lucht te verplaatsen — dat is precies wat lawaai maakt. Grotere ventielen van 120 of 140 mm draaien op een laag toerental en koelen bijna hetzelfde. Same statement: meer lucht met minder omwentelingen = stiller.\n\n**2. Zorg voor een goede plek en luchtstroom**\nZet je server niet in een dichtkast of een donkere hoek tegen de muur. Geef hem een paar centimeter ruimte rondom, en laat de warme lucht vrij naar boven kunnen. Een open plank in een koele, stofarme hoek is vaak beter dan een gesloten mediakast. En blaas hem af en toe schoon — een verstopt filter of vol stoffige koelribben dwingt de ventilatoren harder te werken.\n\n**3. Regel het toerental en het stroomverbruik**\nIn je BIOS (of met een programma als Fan Control) kun je de ventilatorcurve afstellen, zodat ze langzaam oplopen in plaats van abrupt. Een paar tips die veel warmte schelen: gebruik SSD's in plaats van mechanische schijven, zet een vermogensbegrenzing op je processor, en kies een voeding die groot genoeg is om nooit heet te worden (zo kan hij traag en stil draaien).\n\n**Extra:** als je echt almost nothing wilt horen, kijk naar een passieve koeler of een kast die het geluid dempt — maar onthoud dat demping de warmte niet wegneemt. Zorg dan dat er toch een uitweg naar buiten is.",
+  "einde": "stop",
+  "woorden": 226,
+  "engels": [],
+  "cjk": [],
+  "s": 14.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een kort verhaaltje van zes zinnen over een kat die verdwaalt op de markt.",
+  "antwoord": "**Mika's marktavontuur**\n\nMika de kat gleed tussen de manden vol appels door, totdat de geur van verse kruiden hem naar een straat trok die hij kende. Maar toen hij zijn kop optrok, stond hij midden in een vreemde buurt vol luidruchtige kraampjes en fietskoeriers. Hij liep achter een visstand aan, daarna tussen kratten, en het geroep van de verkopers werd steeds harder. Onder een kraam met paraplu's kroop hij in de schaduw en wachtte, maar niemand riep zijn naam. Een oude vrouw met een net tomaten zag zijn ogen oplichten tussen de stoffen plooien en nam zijn kop voorzichtig vast. Thuis, op de vensterbank, wreef Mika tegen zijn pootjes en besloot dat de markt een te grote wereld was voor een kleine kat.",
+  "einde": "stop",
+  "woorden": 123,
+  "engels": [],
+  "cjk": [],
+  "s": 11.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Wat is het verschil tussen een back-up en een kopie? Antwoord in vier zinnen.",
+  "antwoord": "Een back-up is een kopie die bewust wordt gemaakt om gegevens te kunnen herstellen na verlies, diefstal of defecten, en daarom systematisch, periodiek en accordingeel een bewaartermijn en versiebeheer volgt. Een gewone kopie is daarentegen alleen een duplicaat voor gebruiksgemak (zoals een bestand deelen of een werkversie maken) en wordt niet beheerd, geverifieerd of regelmatig bijgewerkt. Een back-up blijft doorgaans onaangeroerd en wordt opgeslagen op een andere locatie of in een andere cloud, zodat het niet meebeschadigd raakt met het origineel; een kopie staat vaak naast het origineel en kan ongemerkt van het origineel afwijken. Kortom: elke back-up is een kopie, maar alleen een kopie die herstel garandeert, is een echte back-up.",
+  "einde": "stop",
+  "woorden": 116,
+  "engels": [],
+  "cjk": [],
+  "s": 8.1
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een beleefde klacht aan een webwinkel over een pakket dat te laat kwam.",
+  "antwoord": "**[Uw naam]**\n[Straat en huisnummer]\n[Postcode en woonplaats]\n[E-mailadres / telefoonnummer]\n\n**[Naam webwinkel]**\n[Ter attentie van Klantenservice]\n[Adres webwinkel]\n\n[Plaats], [datum]\n\n**Betreft: klacht over te late levering – bestelling nr. [ordernummer]**\n\nGeachte heer/mevrouw,\n\nOp [besteldatum] heb ik via uw website bestelling nr. [ordernummer] geplaatst, bestaande uit [omschrijving van de producten]. Op de bestelpagina werd een levering toegezegd op [toezegging datum]. Het pakket is op [werkelijke datum] bij mij bezorgd, dus [aantal] dagen later dan afgesproken.\n\nIk heb hierbij geen klacht over de kwaliteit van de producten: deze zijn zoals beschreven netjes verpakt en in goede staat aangekomen. Mijn klacht richt zich uitsluitend op de lange levertijd. Ik heb此处 twee keer de track-and-trace-omgeving geraadpleegd en uvens ook contact gezocht met uw klantenservice op [datum], maar toen was er nog geen eenduidige informatie over de verwachte bezorgdatum.\n\nOmdat ik het pakket nodig had voor [rede, bijv. een verhuizing, een cadeau, een project met deadline], heeft de vertraging mij concreet beperkt. Ik vind het dan ook jammer dat de toegezegde levertermijn niet is nagekomen.\n\nVerzoek ik u dan ook vriendelijk om de volgende stappen te overwegen:\n\n1. Een vergoeding van de gemaakte verzendkosten van €[bedrag], zoals gebruikelijk bij een niet nagekomen levertermijn.\n2. Inzage in wat er is gebeurd, zodat ik bij een volgende bestelling weet waar ik aan toe ben.\n\nIk ga er van uit dat u deze klacht serieus neemt en hoor graag binnen [14 dagen / twee weken] van u. Mocht dit buiten uw macht liggen, dan verneem ik graag wat u wél voor mij kunt doen.\n\nBij voorbaat dank voor uw aandacht en snelle reactie.\n\nMet vriendelijke groet,\n\n[Naam]\n\nBijlage(n): [orderbevestiging, track-and-trace-uittreksel, correspondentie met klantenservice]\n\n---\n\n*Klein punt: er staat een foutje in de tweede alinea (\"Ik heb hierbij...\" en \"Ik heb此处\" — laat die laatste woorden weg; de correcte zin luidt: \"Ik heb twee keer de track-and-trace-omgeving geraadpleegd en ook contact gezocht met uw klantenservice op [datum], maar toen was er nog geen eenduidige informatie over de verwachte bezorgdatum.\")*\n\nWil je een kortere of juist zakelijkere versie, of een variant die is gericht op een deelgift/compensatie, dan pas ik het aan.",
+  "einde": "stop",
+  "woorden": 358,
+  "engels": [
+   "and",
+   "and",
+   "and"
+  ],
+  "cjk": [
+   "此",
+   "处",
+   "此",
+   "处"
+  ],
+  "s": 16.9
+ },
+ {
+  "ronde": 2,
+  "vraag": "Leg uit wat een router doet, alsof je het aan een kind van tien vertelt.",
+  "antwoord": "## Een router is de postbezorger van je huis\n\nStel je voor dat je internet een heel groot netwerk van wegen is, net zo groot als de hele wereld. En je laptop, je telefoon en je tablet zijn huizen in die wereld.\n\nDe router is degene die jouw huis op die wegen aansluit — en die tegelijk uitlegt wie waar woont.\n\n**Zijn belangrijkste taken:**\n\n**1. Hij breekt de internetverbinding in.**\nDe kabel van je provider komt je huis binnen. De router neemt die ene kabel en maakt er iets van waar al je toestellen tegelijk gebruik van kunnen maken. Alsof één grote waterleiding in je keuken een klein stukje krijgt en daaruit al je glazen tegelijk gevuld kunnen worden.\n\n**2. Hij geeft elk toestel een naam.**\nJe telefoon krijgt een soort \"adres\", net als elk huis een huisnummer heeft. Zo weet de router: wanneer een bericht moet worden verstuurd naar je telefoon, moet het daar bezorgd worden — niet naar je tablet.\n\n**3. Hij vertaalt.**\nJouw telefoon praat \"draadloos\" (via wifi), de kabel praat \"bedraad\". De router is de tolk tussen die twee talen, zodat ze elkaar begrijpen.\n\n**4. Hij stuurt berichten de wereld in.**\nWanneer jij een filmpje wil kijken, vraagt de router: \"Hey internet, stuur dat filmpje.\" Het filmpje komt aan, en de router bezorgt het naar jouw tablet. Hij is dus ook de verkeersregelaar: hij kiest de beste weg naar de bestemming.\n\n**5. Hij maakt het ondraadloos bereikbaar.**\nWat je \"wifi\" noemt, is eigenlijk niets anders dan dat de router berichten door de lucht stuurt, zoals eenonzichtbare postbus. Jouw telefoon vangt die op.\n\n**Waarom je een wachtwoord setting:**\nZonder wachtwoord zou elke voorbijganger in de buurt bij jouw \"postbus\" kunnen komen. Het wachtwoord is dus de sleutel die alleen jou toegang geeft.\n\n**Een ding om uit te proberen:**\nZet je router één keer uit en weer aan. Het duurt even, want de router moet opnieuw \"bellen\" met het internet en de adressen opnieuw uitdelen. Zodra de lampjes weer branden, is je huis weer verbonden.\n\nKort samengevat: **de router is de bezorger, tolk en verkeersregelaar in één** — hij zorgt dat jouw toestellen zich verstaan en dat alles waar is wat je verzint. 📮",
+  "einde": "stop",
+  "woorden": 356,
+  "engels": [],
+  "cjk": [],
+  "s": 15.2
+ },
+ {
+  "ronde": 2,
+  "vraag": "Maak een boodschappenlijst voor een vegetarische lasagne met korte uitleg per ingrediënt.",
+  "antwoord": "# Boodschappenlijst vegetarische lasagne\n*(voor 4–6 personen)*\n\n## De laagjes\n- **Lasagnebladen (1 pakket, ± 500 g)** – de basis van de schotel; kies evt. spinaziebladen voor meer kleur.\n- **Ricotta (400 g)** – romige, lichte tussellaag die de vulling bindt.\n- **Mozzarella (2 à 3, gescheefd) of belegen kaas (200 g)** – voor de goudbruine, trekkerige toplaag.\n- **Parmezaan (50 g, geraspt)** – zoute umami-toets bovenop. Let op: veel Parmezaan is *niet* vegetarisch (dierlijk melkzuur), dus zoek een vegetarische variant.\n\n## Groentevulling (de \"ragù\")\n- **Uien (2)** en **knoflook (1 bulb)** – de smaakbasis van bijna alles.\n- **Wortels (2)** en **bleekselderij (2 stengels)** – klassieke soffritto; geeft zoetheid en diepte.\n- **Champignons (500 g)** – het \"vlees\" van de schotel: vleesachtige textuur en veel umami.\n- **Paprika (1 rode)** – zoetheid en kleur.\n- **Courgette (1)** – extra vocht en zachte structuur.\n- **Spinazie (300 g, vers of diepvries)** – ironie- en mineralenrijke laag tussen de pasta.\n- **Passata (1 liter) of 2 blikken gepelde tomaten** – de saus zelf;ossa takes passata voor een gladde textuur.\n- **Rode linzen of kikkererwten (1 blik, optioneel)** – extra eiwit en makes it substanter.\n\n## Béchamelsaus\n- **Roomboter (50 g)** + **bloem (50 g)** – het roux dat de melk bindt.\n- **Melk (750 ml)** – de vloeistof van de witte saus.\n- **Muskatpoeder (evt. verse)** – dé geur die béchamel \"correct\" maakt.\n\n## Voorraad & kruiden\n- **Olijfolie** – bakken van de groenten.\n- **Zout & zwarte peper** – onmisbaar.\n- **Droge basilicum en oregano (of verse)** – Italiaanse smaakprofiel.\n- **Bijzondere kruiden/peper (optioneel)** – een blaadje laurier bij de saus, chilivlokken voor warmte.\n- **Batterij/sojasaus (optioneel, 1 tl)** – verborg diepte in de paddenstoelenragù.\n\n## Handig om te onthouden\nKies **gescheerde** kaas voor de toplaag (smelt beter) en ras de parmezaan zelf voor de beste textuur. Bouw op: groenten → saus → bladen → ricotta → herhalen → béchamel + kaas. Bak 35–40 min en laat 10–15 min rusten voor strakke lagen.",
+  "einde": "stop",
+  "woorden": 256,
+  "engels": [
+   "it"
+  ],
+  "cjk": [],
+  "s": 20.2
+ },
+ {
+  "ronde": 2,
+  "vraag": "Beschrijf in vijf zinnen hoe je een fietsband plakt.",
+  "antwoord": "**Een lekke band plakken in vijf stappen**\n\n1. Haal de band van de velg door één ventiel uit het wiel te lichten, trek de binnenband eruit en zoek het lek door de band in water te houden en naar luchtbellen te kijken.\n2. Schuur het gebied rond het gat rustig op met schuurpapier, zodat de rubbercontour ruw wordt en de plug goed hecht.\n3. Smeer een dun laagje lijm op de schuurplek en laat het drogen tot het niet meer plakt.\n4. Pel de folie van de plakker, druk de plug stevig vanuit het midden naar buiten glad op de band en trek eventueel nog een paar seconden met de duim extra aan.\n5. Licht de binnenband iets op om te controleren of het zit, doe deze dan in de band, zet beide banden op de juiste spanning om en controleer ten slotte met zeepwater of het lek echt dichthoudt.",
+  "einde": "stop",
+  "woorden": 145,
+  "engels": [],
+  "cjk": [],
+  "s": 6.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een uitnodiging voor een vergadering van de vereniging van eigenaren, met agenda.",
+  "antwoord": "# Uitnodiging voor de vergadering van de Vereniging van Eigenaren\n\n**Vereniging van Eigenaren [naam van de VvE]**\n[adres] · [postcode en plaats]\n\n---\n\n## Uitnodiging tot de (jaar)vergadering\n\nBeste eigenaar,\n\nNamens het bestuur van bovenstaande vereniging van eigenaren nodigen u graag uit voor de vergadering van eigenaren, die plaatsvindt op:\n\n- **Datum:** [datum]\n- **Tijd:** [aanvangstijd] (aanmelden vanaf [半 uur eerder])\n- **Locatie:** [locatie, bijv. verenigingsruimte beneden / gemeentehuis / online via Teams]\n- **Voorzitter:** [naam voorzitter]\n\nDe agenda is opgenomen in deze uitnodiging en is ook te vinden op [website/portal]. U kunt voor **uiterlijk [datum]** extra agendapunten doorgeven aan het bestuur via [e-mailadres]. Punten die later dan die datum binnenkomen, worden behandeling op verzoek van de voorzitter op de agenda geplaatst, voor zover dit niet de voorbereiding in gevaar brengt.\n\n## Agenda\n\n1. **Opening en mededeling van de voorzitter** – welkom, doel van de vergadering en mededelingen.\n2. **Vaststellen van de agenda en mededelingen over extra punten** (indien nodig).\n3. **Vaststellen van de notulen van de vorige vergadering** en eventuele punten van aandacht.\n4. **Financieel beheer**\n   - Jaarrekening [jaar] en kasoverzicht, inclusief eventuele goedkeuring.\n   - Stand van zaken betaalde contributies en openstaande vorderingen.\n   - Begroting [volgend jaar] en eventuele (bijzondere) contributies.\n   - Bestedingsbeleid en reserveerplicht.\n5. **Meerderjarig onderhoudsplan (MJOP)** – stand van zaken, gepland onderhoud, begroting en besluitvorming indien nodig.\n6. **Groot onderhoud en projecten** – voortgang van [project, bijv. dakisolatie, liften, gevelrenovatie], offertes en besluitvorming.\n7. **Klein onderhoud en repairwerkzaamheden** – rapportage van het bestuur over uitgevoerde en geplande werkzaamheden.\n8. **Technische staat van het gebouw** – inspectierapport(en), eventuele gebreken en acties.\n9. **Vrijval van camera-registers en inspectierapporten** – inzicht in de staat van het onderhoud.\n10. **Vrijval van de polis(en)** – uitkering en premie, eventuele wijzigingen.\n11. **Vrijval van het beheer** – rapportage van de beheerder, prestaties en eventuele punten van aandacht.\n12. **Voorstel tot wijziging van de splitsingsakte/huwelijkshuurregeling** (indien van toepassing).\n13. **Vaststellen van het bestuursdecreet** – benoeming en (ont)slag van bestuursleden, vaststellen van het salaris/vergoeding van het bestuur.\n14. **Mededelingen en voorstellen van leden** – onderwerpen die door eigenaren worden ingebracht.\n15. **Rondvraag** – punten die niet op de agenda staan.\n16. **Sluiting.**\n\n## Praktische bijzonderheden\n\n- **Stemrecht:** elke eigenaar heeft één stem. Bij een gezamenlijke eigendom kan één persoon stemmen voor de eenheid.\n- **Volmacht:** u kunt zich vertegenwoordigen door een andere eigenaar. Gebruik daarvoor het bijgevoegde volmachtformulier (of een schriftelijke volmacht).\n- **Kamer van koop:** voor een besluit dat de kamer van koop vereist, gelden extra stemvereisten. Raadpleeg de splitingsakte.\n- **Notulen:** de notulen van deze vergadering worden binnen [X] weken toegezonden en liggen ter inzage bij [locatie/portal].\n- **Documenten:** de jaarrekening, het MJOP en de polis zijn vooraf beschikbaar via [link/portal] of op te vragen bij de penningmeester.\n\nWij zien uit naar uw aanwezigheid. Mocht u verhinderd zijn, geef dit dan door via [contactpersoon].\n\nNamens het bestuur,\n\n**[naam]**\n[functie, bijv. voorzitter / secretaris]\n[VvE-naam]\n[contactgegevens]\n\n---\n\n*Bijlage(n): volmachtformulier, [jaarrekening/MJOP indien toegevoegd].*\n\n---\n\n**Tip:** Pas de agenda aan uw situatie aan — een kleine VvE met weinig groot onderhoud kan de punten over camera-registers en MJOP weglaten, en een grote VvE met een actueel renovatieproject kan die punten juist uitbreiden. Wilt u dat ik de tekst aanpast aan een specifieke situatie (bijv. met een concreet renovatievoorstel of een extra agendapunt over een geschil)?",
+  "einde": "stop",
+  "woorden": 512,
+  "engels": [],
+  "cjk": [
+   "半"
+  ],
+  "s": 31.2
+ },
+ {
+  "ronde": 2,
+  "vraag": "Wat zijn de voor- en nadelen van zonnepanelen op een plat dak? Antwoord in korte alinea's.",
+  "antwoord": "## Voordelen\n\n**Makkelijk en goedkoop te monteren.** Op een plat dak kun je meestal met ballast (stromingsstenen) of op dragers monteren zonder doorpuntbevestiging. Dat scheelt montage-arbeid, er is geen risico op lekken in het dak, en de dakgarantie blijft meestal intact.\n\n**Vrije oriëntatie.** Je kunt de panelen plaatsen waar het dak het grootst en zonnestrandvrij is, en de hellingshoek zelf kiezen (vaak 10–30°). Er zijn geen dakkapellen, schoorstenen of dakranden die schaduw werpen, zoals bij een pannendak.\n\n**Veel vermogen per building.** Een plat dak heeft weinig \"verlies\" door nokken en hellingvlakken, dus je kunt relatief veel panelen plaatsen. Dat maakt platte daken (winkels, kantoren, loodsen) bijzonder rendabel per vierkante meter.\n\n**Goed toegankelijk voor onderhoud.** Panelen en omvormer zijn bereikbaar voor schoonmaken, inspectie en reparatie, en je kunt het dak erbij controleren (afvoeren, voegen, waterproblemen).\n\n## Nadelen\n\n**Beperkte hellingshoek = minder opbrengst.** Liggen de panelen vrij vlak (5–10°), dan is de jaaropbrengst lager, vooral in winter. Een schuine opstelling levert meer op, maar kost extra constructie en ruimte door onderlinge schaduw.\n\n**Schoonmaak en zelfreiniging.** Op een vlakke opstelling spoelt regen slekker uit; stof, uitwerpselen van duiven, bladeren en pollen blijven liggen. Dat geeft meer prestatieverlies en vraagt periodiek手动 schoonmaken.\n\n**Gewicht en wind.** Ballast weegt zwaar (al snel 25–50 kg per paneel inclusief paneel), dus de dakdraagkracht moet gecheckt worden. Schuine opstelling veroorzaakt ook opwaartse (paralytische) krachten, wat zwaardere bevestiging vergt.\n\n**Waterafvoer en dakonderhoud.** Panelen en ballast mogen geen hemelwaterafvoeren, dakriolen en inspectieopeningen blokkeren. Bij een asfalt- of bitumendak kan puntbelasting van ballast schade veroorzaken; een onderlegger is dan nodig. Bij dakrenovatie moeten panelen losgehaald en later weer geplaatst worden.\n\n**Levensduur-mismatch.** Een plat dak gaat vaak 20–30 jaar mee, panelen 25+ jaar. Op lange termijn betaalt de dakbehandeling dus twee keer: een keer onder de panelen en een keer om de panelen te verplaatsen.\n\n**Praktisch: als je het dak wil benutten.** Panelen op ballast nemen het dak in beslag, waardoor een daktuin, zonnepark op het dak of uitbreiding van installaties lastiger wordt — al kan een combinatie (panelen met groendak eronder) ook weer voordelen hebben.",
+  "einde": "stop",
+  "woorden": 336,
+  "engels": [],
+  "cjk": [
+   "手",
+   "动"
+  ],
+  "s": 31.0
+ }
+]

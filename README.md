@@ -18,7 +18,8 @@ Reports are in Dutch; this README summarises them in English.
   regex, JSON extraction, sorting, five small coding tasks. Deterministic checks, no LLM judge. See `scripts/zwaar-testen.py`.
 - **Noise**: one run of 63 swings about ±4. Compare models paired per task over several runs
   (`scripts/Vergelijk.ts`, bootstrap 95 % CI). A single +2 is noise.
-- **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-lek-testen.py`).
+- **Language leak**: Dutch prompts, count English words and CJK characters per 1000 words (`scripts/nl-teksten.py` since 1 Jan 2027).
+  **Correction:** the older `scripts/nl-lek-testen.py` also counted *is*, *in* and *of*, which are ordinary Dutch words. Its "English words per 1000" figures, here and in reports up to v70, are not usable, not even for comparing models.
 - Safety stop during tests: 3060 > 88 °C, P100 > 86 °C, CPU > 98 °C or free RAM < 2 GiB.
 
 ## Current setup (29 Dec 2026)
@@ -28,6 +29,16 @@ Reports are in Dutch; this README summarises them in English.
 | main (RTX 3060) | JetBrains Strata fork + LuceQwen4-35B-Fast UD-Q4_K_XL + MTP, 96k | 84 / 79 / 116 (short/long/code) | 56/63 |
 | hard code, on request (RTX 3060, swaps with main) | **HDLab Lightning 0.92.2** + Muse Glimmer 1.5 30B FITQ t3 + DFlash2 drafter, 58k | 26 / 183 (Dutch/code) | 62 and 61/63 |
 | helper (Tesla P100) | **Project Neo 1.2.0** + Swift-Qwen4 35B IQ3_XXS, 64k, effort low, vision | 88 / 96 / 119 / 242 (Dutch/English/code/editing) | 52/63 |
+
+**What we tested on 1 Jan 2027 (v80–v81, report `rapporten/rapport-v80-v81-agnes-venus-2027-01-01.md`), llama.cpp, nothing replaced:**
+
+| Candidate | card | short / long / code tok/s | quality | verdict |
+|---|---|---|---|---|
+| Agnes 3.1 Flash NanoPlus (14.8 GB) | P100 | 36 / 36 / 34 | 46/63 | main model better (paired −13.5 pt, CI [−25.9, −1.1]) |
+| Agnes 3.1 Flash Q4_K_M + MTP | both | 43 / 39 / 69 | 46/63 | main model better (−13.5 pt, CI [−24.4, −2.6]); tool use 21/21 |
+| Agent-Venus-35BA3B IQ3_XXS (15.5 GB) | P100 | 41 / 41 / 39 | 14/21 vs Swift 17/21, one run, not conclusive | dropped: poor Dutch (17.4 vs 1.4 English words per 1000, plus German and made-up words) |
+
+Venus was not tested on tool use, its intended purpose, nor on Project Neo (three `Q1_0` tensors that Neo 1.2.0 does not list).
 
 **What we tested on 29 Dec (v69–v70, report `rapporten/rapport-v69-v70-muse-relic-2026-12-29.md`), all on the RTX 3060:**
 
@@ -159,7 +170,7 @@ quality was judged by eye.
 
 ## Contents
 
-- `rapporten/` — full reports v25–v70 and video (Dutch)
+- `rapporten/` — full reports v25–v81 and video (Dutch)
 - `patches/` — small engine patch (CPU sleeps while waiting for the P100)
 - `video/` — ComfyUI setup and scripts for local video
 - `resultaten/register-geteste-vlaggen.md` — every flag/setting tried, with outcome

@@ -1,0 +1,326 @@
+[
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een korte, vriendelijke mail aan de buren dat we zaterdag een verjaardag vieren in de tuin.",
+  "antwoord": "**Onderwerp: Verjaardag in de tuin op zaterdag**\n\nBeste buren,\n\nWe vieren een verjaardag in de tuin op zaterdag. Het wordt een gezellige bijeenkomst, en weddenken jullie van herte welkom om voorbij te komen.\n\nMet vriendelijke groet,  \n[jouw naam]",
+  "einde": "stop",
+  "woorden": 38,
+  "engels": [],
+  "cjk": [],
+  "s": 7.1
+ },
+ {
+  "ronde": 1,
+  "vraag": "Leg in vijf zinnen uit hoe een warmtepomp werkt, voor iemand zonder technische kennis.",
+  "antwoord": "Een warmtepomp is een apparaat dat warmte uit de omgeving haalt en erin stopt – het werkt als een koelkast die achteruit draait. Buitenlucht (of de grond of een plas water) bevat altijd een beetje warmte, ook als het koud is. In de warmtepomp zit een speciaal koelmiddel dat bij een lage temperatuur kookt en de warmte meeneemt naar een compressor. De compressor pers dit gas samen, waardoor het heel heet wordt en de warmte aan je huis kan worden afgegeven via de radiatoren of het warm water. Het pompje gebruikt een klein beetje stroom voor de waaier en de compressor, levert er in principe veel meer warmte voor terug, en kan in de zomer worden omgedraaid zodat je huis koeler wordt.",
+  "einde": "stop",
+  "woorden": 121,
+  "engels": [],
+  "cjk": [],
+  "s": 10.8
+ },
+ {
+  "ronde": 1,
+  "vraag": "Vat dit samen in drie zinnen: de gemeente gaat volgend jaar de straat opnieuw bestraten, de bomen blijven staan, parkeren kan tijdelijk op het plein.",
+  "antwoord": "Volgend jaar gaat de gemeente de straat opnieuw bestraten. De bomen blijven staan. Je kunt tijdelijk op het plein parkeren.",
+  "einde": "stop",
+  "woorden": 20,
+  "engels": [],
+  "cjk": [],
+  "s": 3.2
+ },
+ {
+  "ronde": 1,
+  "vraag": "Geef drie tips om een thuisserver stil en koel te houden, in gewone taal.",
+  "antwoord": "Hier zijn drie eenvoudige tips:\n\n1. **Zorg voor een frisse plek**  \n   Zet de server op een stabiele, koele plek met goed lucht, bij voorkeur niet in een gesloten kast.\n\n2. **Hou de ventilatie open**  \n   Blokkeer de in- en uitlaten niet, en stof de ventilatieroosters en denksensoren regelmatig.\n\n3. **Gebruik een rustige, koelere opstelling**  \n   Kies een kast die goed koelt, draai de ventilatoren niet te hard, en overweag een overgang naar een SSD; dat produceert minder warmte.",
+  "einde": "stop",
+  "woorden": 73,
+  "engels": [],
+  "cjk": [],
+  "s": 5.5
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een kort verhaaltje van zes zinnen over een kat die verdwaalt op de markt.",
+  "antwoord": "Op de markt liep een katje tussen de kramen, manden en lachende verkopers.  \nHet rook de vers gevangen vis en liep dichter bij de visstand, vergeten dat huis een andere richting had.  \nToen het opkijkte, was de menigte er zo groots en nieuw dat het de bekende paaltjes en huisdeuren niet meer vond.  \nDe kat werd kleiner, sneller, en kroop onder een oude bank tussen de toeristen.  \nHet maaide zacht, maar niemand die voorbij liep leek te luisteren.  \nZo bleef het verdwaald, met de markt als een vreemde, praatende wereld om het heen.",
+  "einde": "stop",
+  "woorden": 93,
+  "engels": [],
+  "cjk": [],
+  "s": 21.0
+ },
+ {
+  "ronde": 1,
+  "vraag": "Wat is het verschil tussen een back-up en een kopie? Antwoord in vier zinnen.",
+  "antwoord": "Een kopie is een identieke dubbeling van een bestand of gegevens, die je zelf maakt voor convenience, delen of als reserve. Een back-up is een kopie die specaal wordt gemaakt om gegevens te kunnen herstellen na verlies, beschadiging of een ongeluk. Back-ups worden meestal automatisch en regelmatig aangemaakt, op een aparte en veilige locatie, en in een voorraad met versies. Kopieën daarentegen zijn vaak handmatige, eenmalige angsten en worden soms als werkversie gebruikt, terwijl back-ups zijn bedoeld voor herstel, niet voor dagelijkse bearbeiding.",
+  "einde": "stop",
+  "woorden": 86,
+  "engels": [],
+  "cjk": [],
+  "s": 6.1
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een beleefde klacht aan een webwinkel over een pakket dat te laat kwam.",
+  "antwoord": "**Onderwerp: Klacht over te late bezorging – Order [ordernummer]**\n\nBeste [Naam van de webwinkel],\n\nMet de meeste attention schrijf ik over een bezorging die niet op de afgesproken datum is uitgevoerd.\n\n**Orderinformatie**\n- Ordernummer: [ordernummer]\n- Besteld op: [besteldatum]\n- Verwant bezorgdatum: [afgesproken datum]\n- Feitelijke bezorgdatum: [werkelijke datum]\n\nHet pakket was [aangekondigd op / verwacht op] [afgesproken datum], maar is op [werkelijke datum] bezorgd, [aantal] dagen later. Hierdoor heb ik [bijvoorbeeld: de items niet kunnen gebruiken op de geplande datum / een extra dag extra gewacht].\n\nIk ben vanzelfsprekend begrijpend dat er in het bezorgproces onvoorziene omstandigheden kunnen optreden, en ik schrijf u niet in een aanvallende toon. However, aangezien de afgesproken bezorgdatum voor mij belangrijk was, zou ik u willen vragen om:\n\n- [een delronderzoek naar de oorzaak van de vertraging], of\n- [een compensatie in de vorm van een bon/refund van de verzendkosten], of\n- [een andere passende solution].\n\nIk hoop dat u deze klacht serieus zal nemen en zou het appreciëren om van uw side te vernemen binnen [aantal] werkdagen. U kunt mij bereiken via [e-mailadres] of [telefoonnummer].\n\nAlvast dank voor uw attention en voor de inspanningen die u in deze zaak zult doen.\n\nMet vriendelijke groeten,\n\n[Naam]\n[Adres]\n[E-mailadres]\n\n---\n\n**Kleine tip:** pas de klammingen in haken aanYOUR situation, and keep a copy of the order confirmation and the original delivery estimate — that makes the complaint much easier to follow.",
+  "einde": "stop",
+  "woorden": 227,
+  "engels": [
+   "and",
+   "the",
+   "and",
+   "the",
+   "that",
+   "the",
+   "to"
+  ],
+  "cjk": [],
+  "s": 11.7
+ },
+ {
+  "ronde": 1,
+  "vraag": "Leg uit wat een router doet, alsof je het aan een kind van tien vertelt.",
+  "antwoord": "Stel je voor dat je router is als een **postbode en verkeersregelaar samen** 📮🚦\n\nJe internetverbinding komt binnen in je huis als één big bus met allerlei pakketten: video’s, geluiden, websites en online spellen. De router kijkt naar elk pakketje en beslist: “Hier mag je heen.”\n\n- Het stuurt een film naar de tv in de living.\n- Een schoolopdracht naar je laptop.\n- Een online battle naar je console.\n\nHet spreekt de pakketten aan met hun **adres**, net zoals de postbode leest welk huis een brief moet bezorgen.\n\nDe router zorgt er ook voor dat je telefoons, laptops en tv’s **niet overal tegelijk op elkaar knappen**. Hij regelt wie mag“praten” met wie, net als een verkeersregelaar die de auto’s, fietsers en voetgangers op de juiste plek zet.\n\nBen je router verbonden? Dan is hij verbonden met de computer die op je internetprovider zit. De computer is de “grootste postbode” in de chain.\n\nKort gezegd: **Een router is de postbode en verkeersregelaar in je huis: hij verdeelt en stuurt internet naar al je apparaten.** 🌐🏠",
+  "einde": "stop",
+  "woorden": 174,
+  "engels": [],
+  "cjk": [],
+  "s": 9.2
+ },
+ {
+  "ronde": 1,
+  "vraag": "Maak een boodschappenlijst voor een vegetarische lasagne met korte uitleg per ingrediënt.",
+  "antwoord": "## Boodschappenlijst: vegetarische lasagne (4–6 porties)\n\n### Drogewaren\n- **Lasagnebladen (12–16 st.)** – de lagen van de lasagne; kies gewone bladen of no-kook-bladen.\n- **Tomatenpassata (500 ml)** – de basis van de tomatensaus.\n- **Bloem (40 g)** – bindt de béchamel samen.\n- **Melk (500 ml)** – roomachtige béchamel; voor vegan:= plantaardige melk.\n\n### Groente\n- **Prei (1 st.)** – zoete, milder basis dan een lekkere textuur.\n- **Champignons (300 g)** – vleesachtige bite en umami.\n- **Paprika (2 st.)** – kleur en een lichte zoetheid.\n- **Zucchini (1 st.)** – vocht en milde smaak; snijd in plakjes.\n- **Spinach (200 g)** – groene laag met veel ijzer.\n- **Knoflook (1 strob)** – aromatisch; hakfinijn om de saus te kruiden.\n\n### Zuivel & eieren\n- **Ricotta (500 g)** – roomvulling tussen de lagen.\n- **Mozzarella (250 g, geraffeld)** – trekke kaaslaag; gebruik pizza-mozzarella.\n- **Parmezaan (150 g, geraffeld)** – zoute umami en een goudbruine korst.\n- **Cheddar (150 g, optioneel)** – diepere, rondere kaas smaak.\n- **Eieren (2 st.)** – binder in het ricottamengsel; voor vegan:= 2 el chiazaad + water.\n- **Boter (50 g)** – met bloem en melk voor de béchamel.\n\n### Kruiden & specerijen\n- **Olijfolie (extra native, 250 ml)** – bindt de smaken en hindert het plakken.\n- **Zeezout & peper** – de basis van elke saus.\n- **Basilicum (vers of gedroogd)** – frisse, Mediterrane toon.\n- **Oregano** – warm en kruidig, past goed bij tomaten.\n- **Laurèbladen (2 st.)** – during koken van de passata; haal eruit voor het serveren.\n- **Paprikapoeder (eventueel rookpaprika)** – warmte en een subtiele rook noot.\n- **Nootmuskaat** – past perfect met de room van de béchamel.\n\n### Snel check in de koekkast\n- **Voedingsgisten (nutrition yeast)** – optioneel; een parmezaan-achtige umami voor vegan varianten.\n- **Panko of paneermeel** – optioneel; een knusere korst bovenop de lasagne.\n\n**Tip:** bak de groente vooraf (prei, champignons, paprika, zucchini) together met olijfolie, zout en kruiden. Het vocht blijft dan de groente wordt niet waterig in de oven.",
+  "einde": "stop",
+  "woorden": 258,
+  "engels": [],
+  "cjk": [],
+  "s": 41.4
+ },
+ {
+  "ronde": 1,
+  "vraag": "Beschrijf in vijf zinnen hoe je een fietsband plakt.",
+  "antwoord": "1. Verwijder de Fremdkörper uit de band en check de binnenkant op een second gate.\n2. Slijp de omliggende rubber licht op, ontvet die en teken de plek van de lap voor.\n3. Smeer de binnenkant van de lap en de omliggende rubber met zeep.\n4. Plak de lap stevig op de gemarkeerde plek en duw de binnenwand erin.\n5. Pomp de band op tot de juiste druk en check de lap van de band.",
+  "einde": "stop",
+  "woorden": 70,
+  "engels": [],
+  "cjk": [],
+  "s": 8.4
+ },
+ {
+  "ronde": 1,
+  "vraag": "Schrijf een uitnodiging voor een vergadering van de vereniging van eigenaren, met agenda.",
+  "antwoord": "## Uitnodiging – Vergadering Vereniging van Eigenaren\n\n**Onderwerp:** Uitnodiging vergadering VvE – [datum]\n\nBeste leden,\n\nHierbij nodigen we jullie uit voor de **vergadering van de Vereniging van Eigenaren** op:\n\n- **Datum:** [dag en datum]\n- **Tijd:** [aanvangstijd] – [eindtijd]\n- **Locatie:** [adres / gemeenschappelijke ruimte]\n- **Online deelname (indien van toepassing):** [link /Access- en wachtwoord]\n\nDe vergadering is open voor alle eigenaren. Woont u in het complex en bent u van plan om deel te nemen? Geef ons dit door uiterlijk [datum] door via [e-mailadres ofApp].\n\n### Agenda\n\n| # | Oor | Taak |\n|---|------|-------|\n| 1 | Opening en welkom | Voorzitter |\n| 2 | Presentie van de leden (kneepong) | Secretaris |\n| 3 | Goedekeuring van de notulen van de vorige vergadering | Leden |\n| 4 | Mededelingen van het dagelijkse bestuur | Bestuur |\n| 5 | Financiële status: jaarrekening, begroting en bijdragen | penningmeester |\n| 6 | Voortgang van aangenomen voorstellen | Bestuur |\n| 7 | Beheer en onderhoud: gepland onderhoud, inspectie en opzegging | Huishoudelijk |\n| 8 | Verzekeringszaken / schadedoorgelegd | penningmeester / Bestuur |\n| 9 | Voorstellen en stemmingen (bijv. reserveringsfonds, extra onderhoud) | Leden |\n| 10 | Vastlegging van acties en besluiten | Secretaris |\n| 11 | Rondvraag en sluiting | Voorzitter |\n\nIndien u zelf een agendapunt wilt voorstellen, geef dit uiterlijk [datum] door via [e-mailadres]. Uw voorstel wordt dan op de agenda geplaatst.\n\n**Stemrecht:** every owner has 1 vote. [Aanpassing conform statuten]\n\nMocht u het niet kunnen bijwonen, overweeg een vertegenwoordiger of stuur een volmacht.\n\nMet vriendelijke groet,\n\nNaam\nFunctie (voorzitter/secretaris)\nVereniging van Eigenaren [complexnaam]\n[contactgegevens]\n\n---\n\n### Kortere e-mailversie\n\n**Onderwerp:** VvE-vergadering op [datum] – agenda bijgevoegd\n\nBeste leden,\n\nWij nodigen u uit voor de vergadering van de VvE op **[datum] om [tijd]** op **[locatie]**.\n\nKernpunten van de agenda:\n1. Opening en presentie\n2. Goedekeuring notulen\n3. Jaarrekening en begroting\n4. Beheer en onderhoud\n5. Voorstellen en stemmingen\n6. Rondvraag en sluiting\n\nDe volledige agenda en de notulen van de vorige vergadering zijn bijgevoegd. Wilt u laten weten of u deelneemt?\n\nMet vriendelijke groet,\n[Naam]\n\n---\n\n**Tip:** Vul de placeholders aan, pas de agendapunten aan op de werkelijkheid (bv. opzegging van een leverancier, een schending op de website, of een uitnodiging van de notaris) en let op de termijnen in de statuten (dagvaarding, quorum, stemming).\n\nWil je dat ik de uitnodiging aanpas voor een specifieke situatie (bijv. een extraordentelijke vergadering, een stemming over een reserveringsfonds, of een online vergadering)?",
+  "einde": "stop",
+  "woorden": 340,
+  "engels": [],
+  "cjk": [],
+  "s": 25.0
+ },
+ {
+  "ronde": 1,
+  "vraag": "Wat zijn de voor- en nadelen van zonnepanelen op een plat dak? Antwoord in korte alinea's.",
+  "antwoord": "**Voordelen**\n\nEen plat dak biedt over het hele oppervlak ruimte voor zonnepanelen, zodat je systematisch een zo gunstige opstelling kiest. De panelen worden gemonteerd op een stevige, schuin liggende constructie, wat de opbrengst ten gunste komt.\n\nHet is een relatief veilige en eenvoudige installatie: er is geen helling om te benauwen en de monteurs staan op een vlakke, draagbare ondergrond. maintenance is doorgaans makkelijker, en er is minder valgevaar.\n\nZonnepanelen op een plat dak zijn discrete en silent: er is geen bewegende onderdelen en dus geen geluid, rook of uitstoting. De panelen dempen de hitte op het dak, wat de koelload in de zomer kan verlagen.\n\n**Nadelen**\n\nDe initiële kosten – paneelen, montage, omkeren van het dak en annexen – zijn substantieel, en de terugverdientijd hangt af van opbrengst, tarieven en afbouw.\n\nEen plat dak leent zich niet overal: schaduwing, dakkapellen, schoorstenen, ventilatieopeningen en de draagkracht van het dakself moeten worden getoetst.\n\nPenetraties in het dak voor bevestigingsmiddelen kunnen op termijn leiden tot lekkage, en de montage kan het dak 24 uurs structureel zwakker of zwaarder maken.\n\nAesthetische bezwaren, reflectie van zon op omringende gebouwen, en de nodige reiniging en inspectie – ook op hoogte – zijn extra overwegingen.",
+  "einde": "stop",
+  "woorden": 194,
+  "engels": [],
+  "cjk": [],
+  "s": 14.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een korte, vriendelijke mail aan de buren dat we zaterdag een verjaardag vieren in de tuin.",
+  "antwoord": "**Onderwerp:** Verjaardag in de tuin op zaterdag 🎉\n\nBeste buren,\n\nWe vieren een verjaardag in de tuin op zaterdag, en we'denken dat u dat meevieren wil. Er is wat te drinken en een taartje, en de tuin is open voor u van [tijd] tot [tijd].\n\nVoel u welkom, en报告 u aan bij [naam] als u langskwam.\n\nMet vriendelijke groet,\n[Naam]",
+  "einde": "stop",
+  "woorden": 59,
+  "engels": [],
+  "cjk": [
+   "报",
+   "告"
+  ],
+  "s": 5.1
+ },
+ {
+  "ronde": 2,
+  "vraag": "Leg in vijf zinnen uit hoe een warmtepomp werkt, voor iemand zonder technische kennis.",
+  "antwoord": "",
+  "einde": "length",
+  "woorden": 0,
+  "engels": [],
+  "cjk": [],
+  "s": 68.7
+ },
+ {
+  "ronde": 2,
+  "vraag": "Vat dit samen in drie zinnen: de gemeente gaat volgend jaar de straat opnieuw bestraten, de bomen blijven staan, parkeren kan tijdelijk op het plein.",
+  "antwoord": "De gemeente gaat volgend jaar de straat opnieuw bestraten. De bomen blijven staan. Gedurende de werkzaamheden kan er tijdelijk worden geparkeerd op het plein.",
+  "einde": "stop",
+  "woorden": 24,
+  "engels": [],
+  "cjk": [],
+  "s": 4.2
+ },
+ {
+  "ronde": 2,
+  "vraag": "Geef drie tips om een thuisserver stil en koel te houden, in gewone taal.",
+  "antwoord": "Three tips in plain language:\n\n1. **Give it room and fresh air.** Place the server on a shelf or floor that stays cool, with about 10 cm of free space around the vents. Never put it inside a closed cabinet, on a carpet, or next to a radiator or other heat source.\n\n2. **Keep it dust-free and the fans in good shape.** Clean the grills and fans with a vacuum or compressed air from time to time, and check that all fans are spinning freely. If one is noisy, replace it with a quieter fan or set a lower fan speed so it only spins up when the server gets warm.\n\n3. **Use cooler, quieter hardware.** A solid-state drive (SSD) instead of a spinning hard drive, a power-saving power supply, and a low-power processor generate less heat and noise. A large case with slow, quiet fans is also much better than a small, loud one.",
+  "einde": "stop",
+  "woorden": 155,
+  "engels": [
+   "it",
+   "and",
+   "the",
+   "or",
+   "that",
+   "with",
+   "about",
+   "the",
+   "it",
+   "or",
+   "to",
+   "or",
+   "other",
+   "it",
+   "and",
+   "the",
+   "the",
+   "and",
+   "with",
+   "or",
+   "from",
+   "to",
+   "and",
+   "that",
+   "are",
+   "it",
+   "with",
+   "or",
+   "it",
+   "only",
+   "when",
+   "the",
+   "and",
+   "and",
+   "with",
+   "also",
+   "than"
+  ],
+  "cjk": [],
+  "s": 11.1
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een kort verhaaltje van zes zinnen over een kat die verdwaalt op de markt.",
+  "antwoord": "Op de drukke markt verdwaalte de kat tussen de kramen.\nHij rook verse bloemen, liep langs een viskraam en achter een draaimolen aan.\nToen de avond werd, klonk zijn miauw zo zacht dat de kinderen ophielden met springen.\nEen oude vrouw hoorde het, nam de kat op en zocht samen met hem de markt af.\nBij de bakker vonden ze de mens van de kat, die net haar boodschappen had afgelegd.\nThuis kreeg de kat een warm deken, en hij keek naar de markt alsof hij er nooit meer mee zou doen.",
+  "einde": "stop",
+  "woorden": 92,
+  "engels": [],
+  "cjk": [],
+  "s": 40.0
+ },
+ {
+  "ronde": 2,
+  "vraag": "Wat is het verschil tussen een back-up en een kopie? Antwoord in vier zinnen.",
+  "antwoord": "Een back-up is een kopie die specaal wordt gemaakt om gegevens te kunnen herstellen na verlies, beschadiging of ongewijzigde wijzigingen; een gewone kopie wordt daar vaak niet voor bedoeld. Een back-up wordt doorgaans opgeslagen op een afgeschermd punt (bijvoorbeeld een ander medium of een andere locatie) en in een gecontroleerd tempo met behoud van versies, terwijl een kopie meestal net zo lang blijft gelden als de gebruiker het zelf wil. Back-ups zijn in wezen archiefachtig en read-only: je keert ze terug naar de oorspronkelijke toestand, maar een kopie is een zelfstandig exemplaar dat je mag bijbewerken en dat dus van het origineel kan afwijken. Kort gezegd: een back-up is altijd een kopie, maar een kopie is nog niet per se een back-up.",
+  "einde": "stop",
+  "woorden": 128,
+  "engels": [
+   "only"
+  ],
+  "cjk": [],
+  "s": 8.1
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een beleefde klacht aan een webwinkel over een pakket dat te laat kwam.",
+  "antwoord": "**Brief模板 – vriendschappelijk-formeel**\n\nOnderwerp: Klacht over te late bezorging – order [ordernummer]\n\nBeste [Naam van de webwinkel / Klantenservice],\n\nBij deze wil ik een klacht indienen over de bezorging van mijn order [ordernummer], die ik op [besteldatum] bij jullie geplaatst heb.\n\n**Wat er misging:**\nHet pakket zou op [verwachte bezorgdatum] bezorgd worden, zoals aangegeven in de bevestiging en in de追踪informatie. Helaas is dat niet gebeurd: het pakket is pas op [werkelijke bezorgdatum] aangekomen, dus [aantal] dagen later dan [aantal] uur na de afgesproken bezorging. [Indien van toepassing: De追踪informatie gaf aan dat het pakket vastgelopen was op / in vervoering was geraakt bij …]\n\n**Wat de gevolgen zijn voor mij:**\n[Bijvoorbeeld: Ik had het pakket hard nodig voor … / De levering was bedoeld als cadeau voor een speciale gelegenheid op … / Ik ben afhankelijk van de leveringsdatum voor mijn …]. Deze late bezorging heeft voor mij betekend dat [korte beschrijving: extra drukte, teleurstelling, gemiste gelegenheid, etc.].\n\n**Wat ik van jullie expect:**\n1. Een duidelijke uitleg over wat er precies misgegaan is en waarom de bezorging is vertraagd.\n2. [Indien van toepassing: Een vergoeding,例如 een restitutie van de verzendkosten, een bon, of een credit note – conform jullie bezorgbeleid.]\n3. [Indien van toepassing: Een nieuwe bezorging van het pakket, of bevestiging dat de bezorging nu correct zal plaatsvinden.]\n\nGraag zou ik binnen [aantal] werkdagen een reactie van jullie ontvangen. Als ik dat niet krijg, zal ik de aangelegenheid via een geschilcommissie / de consumentenbescherming van [land] verder laten behandelen. [Hou dit optioneel.]\n\nIk ben er van overtuigd dat jullie dit voor mij kunnen regelen, en ik hoop dat we dit op vriendschappelijke basis kunnen oplossen.\n\nMet vriendelijke groet,\n\n[Naam]\n[Adres]\n[Emailadres]\n[Telefoonnummer]\n\nBijlagen: [Kopie van de orderbevestiging, de追踪informatie, foto's van de verpakking, indien van toepassing.]\n\n---\n\nGebruik de [haakjes]-onderdelen als sjabloon: vul je eigen ordernummer, datums en de concrete impact in. Wil je een kortere variant, een variant in de \"u\"-toon, of een formele klacht die je opsturen kunt?",
+  "einde": "stop",
+  "woorden": 319,
+  "engels": [],
+  "cjk": [
+   "模",
+   "板",
+   "追",
+   "踪",
+   "追",
+   "踪",
+   "例",
+   "如",
+   "追",
+   "踪"
+  ],
+  "s": 15.7
+ },
+ {
+  "ronde": 2,
+  "vraag": "Leg uit wat een router doet, alsof je het aan een kind van tien vertelt.",
+  "antwoord": "Stel je voor: je bent een postbode voor je huis. 📦\n\nEen **router** is als een postbode die de post voor je hele huis verdeelt.\n\n- Het internet is als een grote postkantoor ergens in de wereld.\n- De router ontvangt de \"post\" (datased) voor je huis.\n- Vervolgens bezorgt hij de post op de juiste plekken: een film op je TV, een spel op je console, en een lesvideo op je tablet.\n\nHij keek ook uit wie er post wil ontvangen. Bijvoorbeeld:\n- Je tv wil de film.\n- Je telefoon wil een bericht.\n- Je tablet wil een les.\n\nDe router kijkt: \"Wie heeft wat nodig?\" en bezorgt elke apparaten de juiste data.\n\nHij gebruikt **netwerkstatieven** (zoals draad) of **trillende baren** (Wi‑Fi) om de post te bezorgen.\n\nEn als een huis de post te veel vraagt, kan de router oververhijgt, net zoals de postbode zweet als hij veel post heeft.\n\nBenieuwd naar iets anders over het internet? 🚀",
+  "einde": "stop",
+  "woorden": 153,
+  "engels": [],
+  "cjk": [],
+  "s": 7.5
+ },
+ {
+  "ronde": 2,
+  "vraag": "Maak een boodschappenlijst voor een vegetarische lasagne met korte uitleg per ingrediënt.",
+  "antwoord": "## Boodschappenlijst: Vegetarische lasagne (4–6 porties)\n\n### Hoofdbestanden\n- **Lasagnebladen** (± 16 bladen) – de lagen van de lasagne\n- **Ricotta** (400 g) – romige vulling en bindstof\n- **Mozzarella** (400 g, geraffeld) – kaashart van de lasagne\n- **Plant-based melk** (500 ml) – basis voor de bechamelsaus\n- **Roomboter** (200 g) – rijkdom en bindkracht\n- **Bloem** (200 g) – wordtbinding voor de bechamelsaus\n- **Groentebouillon** (200 ml) – vocht en diepte van smaak\n\n### Groenten\n- **Champignons** (300 g) – vleesacht van de vulling\n- **Courgette** (1 st) – sappig en mild\n- **Paprika** (1 rode st) – zoetheid en kleur\n- **Spinazie** (150 g) – iron en sappen\n- **Ui** (1 st) – basis van smaak\n- **Knoflook** (2 tenen) – pittige noot\n\n### Tomaten\n- **Passata** (500 ml) – tomaatensaus als basis\n- **Kersetomaten** (200 g) – extra smaak en vizualiteit\n- **Tomatenpuree** (2 el) – concentratie van tomatensmaak\n\n### Kruiden & specerijen\n- **Basilicum** (handvol, vers) – frisse toon\n- **Oregano** (1 tl, gedroogd) – Mediterrane diepte\n- **Time** (1 tl, gedroogd) – warmte en complexiteit\n- **Zout** (naar smaak) – balanceren van smaken\n- **Pfeffer** (naar smaak) – pittigheid\n- **Paprikapoeder** (1 tl) – warmte en kleur\n- **Voedingsgisten** (2 el) – nootachtige, \"kaas\"-achtige smaak\n\n### Vloeistoffen & vetten\n- **Olive oil** (2 el) – binden van kruiden en bakken\n- **Plant-based room** (200 ml, optioneel) – extra room en rijkdom\n\n---\n\n**Tip:** Kook de lasagnebladen vooraf in water (of kook ze direct in de oven met extra bechamelsaus) – bladen die vooraf zijn gekookt, worden makkelijker in een warme oven.",
+  "einde": "stop",
+  "woorden": 186,
+  "engels": [],
+  "cjk": [],
+  "s": 18.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Beschrijf in vijf zinnen hoe je een fietsband plakt.",
+  "antwoord": "1. Haal de Fremdkörper eruit en bereid de surrounding op de loop van de band: reinig, droog en slijp de surrounding licht op tot een gladde, schone oppervlakte.\n2. Markeer het middelpunt van het gat met een sjabloon en snijd een ronde plak ongeveer één centimeter larger dan steviger dan het gat.\n3. Breng een dunne, uniforme laag rubberlijm op de band en de plak, laat de lijm according to instructions in de handleiding drogen en word hij nog plakkerig.\n4. Druk de plak vanuit het middelpunt stevig op de band, rol hem glad en leg er een zware, platte voorwerp op voor minstens 24 uur.\n5. Vul de band tot de juiste wandspanning en controleer op lekken; als de wand of carcas is doorgetorn of opgescheurd, moet je de band in plaats van te plakken vervangen.",
+  "einde": "stop",
+  "woorden": 131,
+  "engels": [
+   "to"
+  ],
+  "cjk": [],
+  "s": 22.3
+ },
+ {
+  "ronde": 2,
+  "vraag": "Schrijf een uitnodiging voor een vergadering van de vereniging van eigenaren, met agenda.",
+  "antwoord": "**Uitnodiging vergadering Vereniging van Eigenaren (VvE)**\n\n**Onderwerp:** Uitnodiging – Vergadering van de Vereniging van Eigenaren op [datum]\n\nDear [naam mede-eigenaar /allen mede-eigenaren],\n\nHierbij nodigen wij u uit voor de [gewone/extraordinaire] vergadering van de Vereniging van Eigenaren [naam van de VvE], die plaats zal finden op:\n\n- **Datum:** [dagdatum]\n- **Tijd:** [starttijd] – [eindtijd]\n- **Locatie:** [adres / online via Teams/Zoom – link]\n- **Aanvang:** [eventueel: reception/ontvangst 15 minuten vooraf]\n\n**Agenda**\n\n1. Opening en welkom\n2. Mededelingen en voorlopige agenda\n3. Vaststelling van de aanwezigheden en van de notulen van de vorige vergadering\n4. Financieel rapport: begroting, reserveringen en de stand van de rekening\n5. Onderhoud en reparaties aan het gebouw (actuele stand van zaken en geplande werken)\n6. Vraag en aanbod van aannemers / keuringen\n7. Verzekeringen en schadedeclaraties\n8. Voorstellen voor investeringen, reserveringen en premievaststelling\n9. Vragen, inbreng en discussie\n10. Besluiten, eventueel met stemming\n11. Rondvraag en sluiting\n\nIndien u voorstellen wenst op de agenda, geef u deze uiterlijk op [datum] door aan [naam/secretaris/organiteit].\n\nWij verzoeken u vriendelijk om de vergadering te attenderen. In de bijlage treft u de notulen van de vorige vergadering en de begroting aan.\n\nMet vriendelijke groet,\n\n[Naam]\n[Bestuurslid/secretaris/voorzitter]\nNaam van de VvE\n[Telefoonnummer / e-mailadres]\n\nBijlage: Notulen van de vorige vergadering; Jaarbegroting; [eventueel: verslag van de inspectie/aannemer]\n\n---\n\n**Kortere variant voor e-mail (indien gewenst):**\n\n> **Onderwerp:** Uitnodiging VvE-vergadering [datum]\n>\n> Bestuurslid /allen mede-eigenaren,\n>\n> Graag nodigen wij u uit voor de vergadering van de VvE op [datum] om [tijd] op [locatie/online]. Zie de bijgevoegde agenda.\n>\n> Met vriendelijke groet,\n> [Naam], [functie]\n\nWilt u dat ik de uitnodiging aanpast voor een specifieke VvE, met de daadwerkelijke data en een gedetailleerdere agenda?",
+  "einde": "stop",
+  "woorden": 265,
+  "engels": [],
+  "cjk": [],
+  "s": 16.8
+ },
+ {
+  "ronde": 2,
+  "vraag": "Wat zijn de voor- en nadelen van zonnepanelen op een plat dak? Antwoord in korte alinea's.",
+  "antwoord": "## Voordelen\n\n**Eenvoudige installatie.** Op een plat dak hoef je geen pootjes of dakschilden te verwerken. Systemen kunnen worden opgesteld op een vooraf gedefinieerde hoek, wat installatietijd en -kosten often verlaagt.\n\n**Optimale en uniforme opstelling.** Alle panelen krijgen dezelfde helling (meestal 30–45°) en dezelfde oriëntatie (vaak zuid). Er is geen compromiss tussen verschillende dakhelften, wat de prestatie van het veld meer homogeneous maakt.\n\n**Vrij不容 aan ruime oppervlakte.** Platte daken hebben zelden goten, dakkapellen of schaduweffecten van voorliggende bouwwerken. Er is space voor een groter systeem en een regular raster.\n\n**Lager profiel.** De panelen worden vaak op een relatief lage hoogte gemonteerd, wat esthetisch gunstiger is en de impact op de omliggende architectuur beperkt.\n\n**Beter onderhoud.** Het platte oppervlak is veiliger te betreden voor inspectie, reinigen en sneeuwverwijdering dan er is minder risico op valpartijen dan dakschilden.\n\n## Nadelen\n\n**Helling kost oppervlakte.** Doordat panelen op 30–45° worden opgezet, werpen ze longer op elkaars schaduw en is er meer onderlinge afstand nodig. per m² dak installéer je minder vermogen dan de kostprijs per paneel op dak is hoger.\n\n**Ballast en draagkracht.** Many flat-roof systems are mounted with ballast blocks (geen penetratie), wat het dak fors verzwaart. De draagkracht moet vooraf worden gecontroleerd; versterking kan extra kosten.\n\n**Lekkagerisico.** Penetrerende bevestigingen kunnen een platte roof (bitumen, EPDM) beschadigen. Slecht uitgevoerde doorvoeringen en membrane nadeel = waterintrusie en oplopende reparatiekosten.\n\n**Windgevoeligheid.** Platte daken, vooral op de randen en hoeken, ervaarn hogere opstuweende krachten. De ballast en bevestigingen moeten zorgvuldig op windlast worden berekend.\n\n**Ouder dakwerk** Eent that needs renovation first: if the membrane or isolation is aged, the solar installation should wait, or the roof must be refurbished.\n\n**Schaduw en opstapels in de hoeken.** Op een plat dak is waterafvoer een critical factor; panelen op schaduwnive can leave a wet, mossy zone underneath.\n\n**Regels en verzekering.** Some municipalities require a specific montage (bijv. ingeplat of op een frame) and the insurer must be informed; fire-escape routes and egress should remain free.\n\nKortom: een plat dak is doorgaans de goedkoopste en technical meest dankbare ondergrond, maar de hellingsopstap, het ballast-ontwerp, de membrane-integriteit en de windlasten zijn de punten die je vooraf moet laten controleren.",
+  "einde": "stop",
+  "woorden": 357,
+  "engels": [
+   "many",
+   "are",
+   "with",
+   "that",
+   "the",
+   "or",
+   "the",
+   "should",
+   "or",
+   "the",
+   "can",
+   "some",
+   "and",
+   "the",
+   "and",
+   "should"
+  ],
+  "cjk": [
+   "不",
+   "容"
+  ],
+  "s": 29.7
+ }
+]
